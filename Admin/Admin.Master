@@ -1,0 +1,267 @@
+
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="ElectionCampaign.Admin.Site1" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title><%: Page.Title %> | Election Campaign Admin</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link href="<%= ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
+
+    <!-- Admin Layout CSS -->
+    <link href="<%= ResolveUrl("~/Content/admin-layout.css") %>" rel="stylesheet" />
+
+    <!-- Page Specific CSS -->
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body>
+
+    <form id="form1" runat="server" enctype="multipart/form-data">
+
+        <div class="admin-shell" id="adminShell">
+
+            <!-- TOP NAVBAR -->
+            <header class="admin-header">
+
+                <!-- PORTAL BRAND: ALIGNED WITH SIDEBAR -->
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-text">
+                        <h1>Election Campaign</h1>
+                        <span>Campaign Management Portal</span>
+                    </div>
+                    <div class="sidebar-brand-accent"></div>
+                </div>
+
+                <!-- NAVBAR CONTENT -->
+                <div class="header-main">
+
+                    <!-- SIDEBAR TOGGLE -->
+                    <button type="button"
+                            class="sidebar-toggle header-sidebar-toggle"
+                            onclick="toggleAdminSidebar()"
+                            aria-label="Toggle Sidebar"
+                            title="Toggle Sidebar">
+                        <span>&#9776;</span>
+                    </button>
+
+                    <div class="header-divider header-toggle-divider"></div>
+
+                    <!-- PARTY BRAND -->
+                    <div class="header-party">
+                        <div class="header-logo">
+                            <img src="<%= ResolveUrl("~/Images/lotus-emblem-tricolor.png") %>"
+                                 alt="BJP Logo" />
+                        </div>
+                        <div class="party-details">
+                            <h2>BJP – Bharatiya Janata Party</h2>
+                            <span>Nikay Prakoshth, Uttarakhand</span>
+                        </div>
+                    </div>
+
+                    <!-- HEADER ACTIONS -->
+                    <div class="header-actions">
+                        <button type="button"
+                                class="notification-button"
+                                title="Notifications"
+                                aria-label="Notifications">
+                            <span class="notification-icon">&#128276;</span>
+                        </button>
+
+                        <div class="header-divider"></div>
+
+                        <div class="admin-profile">
+                            <span class="admin-user-icon">&#128100;</span>
+                            <div class="profile-details">
+                                <strong>Admin</strong>
+                                <span>Super Admin</span>
+                            </div>
+                            <span class="profile-arrow">&#9662;</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- MAIN BODY -->
+            <div class="admin-body">
+
+                <!-- MOBILE SIDEBAR OVERLAY -->
+                <div class="sidebar-overlay"
+                     id="sidebarOverlay"
+                     onclick="closeAdminSidebar()">
+                </div>
+
+                <!-- SIDEBAR -->
+                <aside class="admin-sidebar" id="adminSidebar">
+
+                    <div class="sidebar-navigation">
+
+                        <div class="nav-heading">MAIN MENU</div>
+
+                        <a href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/Dashboard.aspx") %>">
+
+                            <span class="nav-icon">&#8962;</span>
+                            <span>Dashboard</span>
+
+                        </a>
+
+                        <a href="<%= ResolveUrl("~/Admin/Events.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/Events.aspx") %>">
+
+                            <span class="nav-icon">&#9636;</span>
+                            <span>Events</span>
+
+                        </a>
+
+                        <div class="nav-heading">REGISTRATION</div>
+
+                        <a href="<%= ResolveUrl("~/Admin/QRCodeManagment.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/QRCodeManagment.aspx") %>">
+
+                            <span class="nav-icon">&#9638;</span>
+                            <span>QR Code Management</span>
+
+                        </a>
+
+                        <a href="<%= ResolveUrl("~/Admin/Registrations.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/Registrations.aspx") %>">
+
+                            <span class="nav-icon">&#9818;</span>
+                            <span>Registrations</span>
+
+                        </a>
+
+                        <div class="nav-heading">COMMUNICATION</div>
+
+                        <a href="<%= ResolveUrl("~/Admin/whatsappbrodcast.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/whatsappbrodcast.aspx") %>">
+
+                            <span class="nav-icon">&#9742;</span>
+                            <span>WhatsApp Broadcast</span>
+
+                        </a>
+
+                    </div>
+
+                    <!-- SIDEBAR SKYLINE -->
+                    <div class="sidebar-art">
+
+                        <img src="<%= ResolveUrl("~/Images/uttarakhand-temple-skyline.png") %>"
+                             alt="Uttarakhand Skyline" />
+
+                    </div>
+
+                </aside>
+
+                <!-- MAIN CONTENT SECTION -->
+                <div class="admin-main">
+
+                    <!-- PAGE CONTENT -->
+                    <main class="admin-content">
+
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1"
+                                                runat="server">
+                        </asp:ContentPlaceHolder>
+
+                    </main>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+
+                <div class="footer-top">
+
+                    <!-- PARTY BRAND -->
+                    <div class="footer-party">
+
+                        <div class="footer-logo">
+
+                            <img src="<%= ResolveUrl("~/Images/lotus-emblem-tricolor.png") %>"
+                                 alt="BJP Logo" />
+
+                        </div>
+
+                        <div>
+                            <h3>BJP – Bharatiya Janata Party</h3>
+                            <span>Nikay Prakoshth, Uttarakhand</span>
+                        </div>
+
+                    </div>
+
+                    <div class="footer-divider"></div>
+
+                    <div class="footer-message">
+                        <strong>Empowered Local Bodies</strong>
+                    </div>
+
+                    <div class="footer-divider"></div>
+
+                    <div class="footer-message">
+                        <strong>Developed Uttarakhand</strong>
+                    </div>
+
+                    <!-- UTTARAKHAND SKYLINE -->
+                    <div class="footer-skyline">
+
+                        <img src="<%= ResolveUrl("~/Images/uttarakhand-temple-skyline.png") %>"
+                             alt="Uttarakhand Skyline" />
+
+                    </div>
+
+                    <div class="footer-divider"></div>
+
+                    <!-- SOCIAL MEDIA -->
+                    <div class="footer-social">
+
+                        <strong>Follow Us</strong>
+
+                        <span class="social-icon">f</span>
+                        <span class="social-icon">◎</span>
+                        <span class="social-icon">▶</span>
+
+                    </div>
+
+                </div>
+
+                <!-- COPYRIGHT -->
+                <div class="footer-bottom">
+
+                    &copy; <%: DateTime.Now.Year %> BJP Nikay Prakoshth, Uttarakhand.
+                    All Rights Reserved.
+
+                </div>
+
+            </footer>
+
+        </div>
+
+    </form>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+
+    <!-- ADMIN LAYOUT JAVASCRIPT -->
+    <script src="<%= ResolveUrl("~/Scripts/admin-layout.js") %>"></script>
+
+    <!-- PAGE SPECIFIC JAVASCRIPT -->
+    <asp:ContentPlaceHolder ID="scripts" runat="server">
+    </asp:ContentPlaceHolder>
+
+</body>
+</html>

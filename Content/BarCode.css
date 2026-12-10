@@ -1,0 +1,331 @@
+﻿
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Main Container */
+.barcode-container {
+    width: 500px;
+    max-width: 95%;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px #ccc;
+    border-spacing: 3px 8px;
+}
+
+    .barcode-container td {
+        padding: 5px 3px;
+        vertical-align: middle;
+    }
+
+    .barcode-container h2 {
+        color: #222;
+        margin: 10px 0;
+    }
+
+    .barcode-container h3 {
+        color: #333;
+    }
+
+    .barcode-container label {
+        color: #555;
+        font-size: 16px;
+    }
+
+    /* Registration Form Table */
+    .barcode-container.form-table {
+        width: 650px !important;
+        max-width: 95%;
+        margin: 30px auto;
+        table-layout: fixed !important;
+        border-spacing: 2px 10px;
+        background: #ffffff;
+        border: none;
+        border-top: 5px solid #f15a00;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    }
+
+/* Table Column Width */
+.form-table col:first-child {
+    width: 40% !important;
+}
+
+.form-table col:nth-child(2) {
+    width: 60% !important;
+}
+
+/* Table Cells */
+.form-table td {
+    padding: 5px 3px !important;
+    vertical-align: middle;
+}
+
+    .form-table td:first-child:not([colspan]) {
+        width: 40% !important;
+        padding-right: 5px !important;
+        text-align: left;
+    }
+
+    .form-table td:nth-child(2) {
+        width: 60% !important;
+        padding-left: 3px !important;
+    }
+
+/* Form Headings */
+.form-table h2 {
+    color: #222;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.form-table #formTitle {
+    text-align: center;
+}
+
+.form-table #formSubtitle {
+    display: block;
+    text-align: left;
+    font-size: 20px;
+    margin: 8px 0;
+    color: #222;
+}
+
+/* Form Labels */
+.form-table td:first-child span {
+    display: inline;
+    color: #555;
+    font-size: 16px;
+}
+
+/* Registration Banner */
+.registration-hero {
+    background: linear-gradient(120deg, #f15a00, #d94b00) !important;
+    color: #ffffff !important;
+    text-align: center;
+    border-radius: 12px;
+}
+
+/* Banner Cell - Increased Top Padding */
+.form-table td.registration-hero {
+    padding: 32px 20px 22px !important;
+    height: auto;
+    overflow: visible;
+    border-radius: 12px;
+}
+
+/* Banner Badge */
+.hero-badge {
+    display: inline-block;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    padding: 6px 15px;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+/* Banner Heading */
+.form-table td.registration-hero h2 {
+    color: #ffffff !important;
+    font-size: 25px !important;
+    margin: 12px 0 8px !important;
+}
+
+/* Banner Description */
+.form-table td.registration-hero p {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Textboxes */
+.form-control {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #d9cfc7;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+    .form-control:focus {
+        border-color: #f15a00;
+        outline: none;
+        box-shadow: 0 0 5px rgba(241, 90, 0, 0.25);
+    }
+
+.form-table .form-control {
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Consent */
+.form-table .consent-row {
+    text-align: left;
+    white-space: normal;
+}
+
+    .form-table .consent-row input[type="checkbox"] {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        vertical-align: middle;
+        margin: 0 5px 0 0;
+    }
+
+    .form-table .consent-row label {
+        display: inline;
+        vertical-align: middle;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+/* Submit Button */
+.form-table .submit-button {
+    background: #f15a00 !important;
+    color: white !important;
+    padding: 12px 28px;
+    border: none !important;
+    border-radius: 25px !important;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+    .form-table .submit-button:hover {
+        background: #d94b00 !important;
+    }
+
+/* QR Buttons */
+.barcode-container button {
+    background: #1875d1;
+    color: white;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+    .barcode-container button:hover {
+        background: #105ca8;
+    }
+
+/* Language Dropdown */
+.language-select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+    .language-select:focus {
+        border-color: #1875d1;
+        outline: none;
+    }
+
+/* QR Code */
+#qrcode {
+    padding: 15px;
+    text-align: center;
+}
+
+    #qrcode canvas,
+    #qrcode img {
+        max-width: 100%;
+        height: auto;
+    }
+
+/* Mobile Responsive */
+@media screen and (max-width: 550px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .barcode-container {
+        width: 95%;
+        max-width: 95%;
+        margin: 10px auto;
+    }
+
+        .barcode-container.form-table {
+            width: 100% !important;
+            max-width: 100%;
+            margin: 10px auto;
+        }
+
+    .form-table col:first-child {
+        width: 40% !important;
+    }
+
+    .form-table col:nth-child(2) {
+        width: 60% !important;
+    }
+
+    .form-table td {
+        padding: 5px 3px !important;
+    }
+
+    .form-table h2 {
+        font-size: 23px;
+    }
+
+    .form-table #formSubtitle {
+        font-size: 18px;
+    }
+
+    .form-table td:first-child span {
+        font-size: 14px;
+    }
+
+    .form-control {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .form-table .consent-row label {
+        font-size: 14px;
+    }
+
+    .form-table .submit-button {
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    /* Mobile Banner Fix */
+    .form-table td.registration-hero {
+        padding: 28px 10px 20px !important;
+    }
+
+    .hero-badge {
+        padding: 5px 12px;
+        font-size: 10px;
+    }
+
+    .form-table td.registration-hero h2 {
+        font-size: 21px !important;
+    }
+
+    .form-table td.registration-hero p {
+        font-size: 13px !important;
+    }
+}

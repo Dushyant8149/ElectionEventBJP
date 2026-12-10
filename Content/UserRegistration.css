@@ -1,0 +1,343 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    background: #f4f6fa;
+    color: #1e293b;
+    margin: 0;
+    padding: 24px 16px;
+}
+
+/* Main QR & Form Card */
+.barcode-container {
+    width: 520px;
+    max-width: 96%;
+    margin: 28px auto;
+    padding: 20px 22px;
+    background: #ffffff;
+    border-top: 5px solid #f15a00;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.09);
+    border-spacing: 3px 10px;
+}
+
+.barcode-container td {
+    padding: 6px 6px;
+    vertical-align: middle;
+}
+
+.barcode-container h2 {
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 8px 0 6px;
+}
+
+.barcode-container h3 {
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 10px 0 4px;
+}
+
+.barcode-container label,
+.barcode-container span {
+    color: #475569;
+    font-size: 15px;
+}
+
+.barcode-container a {
+    color: #1d4ed8;
+    font-weight: 600;
+    word-break: break-all;
+    text-decoration: underline;
+}
+
+.barcode-container a:hover {
+    color: #1e40af;
+}
+
+/* QR Code Preview Box */
+#qrcode {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin: 6px auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+#qrcode canvas,
+#qrcode img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* QR Action Button */
+.barcode-container button {
+    background: linear-gradient(100deg, #f45100, #ff6900);
+    color: #ffffff;
+    padding: 11px 24px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.barcode-container button:hover {
+    background: linear-gradient(100deg, #d94600, #ea580c);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
+}
+
+.message-label {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #dc2626;
+}
+
+/* Registration Form Table */
+.barcode-container.form-table {
+    width: 680px !important;
+    max-width: 96%;
+    margin: 24px auto;
+    padding: 18px 22px;
+    table-layout: fixed !important;
+    border-spacing: 2px 10px;
+    background: #ffffff;
+    border-top: 5px solid #f15a00;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.10);
+}
+
+.form-table col:first-child {
+    width: 40% !important;
+}
+
+.form-table col:nth-child(2) {
+    width: 60% !important;
+}
+
+.form-table td {
+    padding: 5px 4px !important;
+    vertical-align: middle;
+}
+
+.form-table td:first-child:not([colspan]) {
+    width: 40% !important;
+    padding-right: 8px !important;
+    text-align: left;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.form-table td:nth-child(2) {
+    width: 60% !important;
+    padding-left: 4px !important;
+}
+
+.form-table h2 {
+    color: #0f172a;
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+.form-table #formTitle {
+    text-align: center;
+}
+
+.form-table #formSubtitle {
+    display: block;
+    text-align: left;
+    font-size: 19px;
+    margin: 8px 0;
+    color: #0f172a;
+}
+
+.form-table td:first-child span {
+    display: inline;
+    color: #334155;
+    font-size: 15px;
+}
+
+/* Registration Banner */
+.registration-hero {
+    background: linear-gradient(120deg, #f15a00, #d94b00) !important;
+    color: #ffffff !important;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.form-table td.registration-hero {
+    padding: 28px 20px 22px !important;
+    height: auto;
+    overflow: visible;
+    border-radius: 12px;
+}
+
+.hero-badge {
+    display: inline-block;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    padding: 5px 14px;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.form-table td.registration-hero h2 {
+    color: #ffffff !important;
+    font-size: 24px !important;
+    margin: 10px 0 8px !important;
+}
+
+.form-table td.registration-hero p {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Inputs */
+.form-control {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: #f15a00;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(241, 90, 0, 0.2);
+}
+
+.form-control[readonly] {
+    background: #f8fafc;
+    color: #475569;
+}
+
+/* Consent */
+.form-table .consent-row {
+    text-align: left;
+    white-space: normal;
+    padding-top: 8px !important;
+}
+
+.form-table .consent-row input[type="checkbox"] {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin: 0 6px 0 0;
+    accent-color: #f15a00;
+}
+
+.form-table .consent-row label {
+    display: inline;
+    vertical-align: middle;
+    cursor: pointer;
+    font-size: 15px;
+    color: #1e293b;
+}
+
+/* Submit Button */
+.form-table .submit-button {
+    background: linear-gradient(100deg, #f45100, #ff6900) !important;
+    color: #ffffff !important;
+    padding: 12px 30px;
+    border: none !important;
+    border-radius: 25px !important;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(241, 90, 0, 0.26);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-table .submit-button:hover {
+    background: linear-gradient(100deg, #d94600, #ea580c) !important;
+    transform: translateY(-1px);
+}
+
+/* Language Dropdown */
+.language-select {
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.language-select:focus {
+    border-color: #f15a00;
+    outline: none;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .barcode-container,
+    .barcode-container.form-table {
+        width: 100% !important;
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 14px 12px;
+    }
+
+    .form-table h2 {
+        font-size: 22px;
+    }
+
+    .form-table #formSubtitle {
+        font-size: 17px;
+    }
+
+    .form-table td:first-child span {
+        font-size: 14px;
+    }
+
+    .form-control {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .form-table td.registration-hero {
+        padding: 22px 12px 18px !important;
+    }
+
+    .form-table td.registration-hero h2 {
+        font-size: 20px !important;
+    }
+}

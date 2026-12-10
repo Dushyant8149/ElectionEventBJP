@@ -1,0 +1,220 @@
+.qr-management-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6px 4px 28px;
+    color: #0f172a;
+}
+
+.qr-management-page *,
+.qr-management-page *::before,
+.qr-management-page *::after {
+    box-sizing: border-box;
+}
+
+.qr-page-header {
+    margin-bottom: 20px;
+}
+
+.qr-page-header h2 {
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.35px;
+    color: #0f172a;
+}
+
+.qr-page-header p {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.qr-container {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #ea580c;
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.qr-title {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.qr-container hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 14px 0 22px;
+}
+
+.qr-form-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    table-layout: fixed;
+}
+
+.qr-form-table td {
+    padding: 4px 8px;
+    vertical-align: middle;
+}
+
+.qr-form-table td:first-child:not([colspan]) {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.qr-input {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 8px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+.qr-input:focus {
+    border-color: #ea580c;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+}
+
+.qr-create-button,
+.qr-share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.qr-create-button {
+    margin-top: 6px;
+    background: linear-gradient(100deg, #f45100, #ff6900);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+.qr-create-button:hover {
+    background: linear-gradient(100deg, #d94600, #ea580c);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
+}
+
+.qr-result-panel {
+    margin-top: 22px;
+    text-align: center;
+    padding: 20px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.qr-result-panel h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.qr-image {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    margin: 0 auto 14px;
+}
+
+.qr-image canvas,
+.qr-image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.qr-details {
+    display: block;
+    margin: 10px auto 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.qr-share-button {
+    background: #16a34a;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+}
+
+.qr-share-button:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+.qr-message {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.qr-message:empty {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .qr-container {
+        padding: 18px 14px;
+    }
+
+    .qr-form-table,
+    .qr-form-table tbody,
+    .qr-form-table tr,
+    .qr-form-table td {
+        display: block;
+        width: 100% !important;
+    }
+
+    .qr-form-table colgroup {
+        display: none;
+    }
+
+    .qr-form-table td {
+        padding: 4px 0;
+    }
+
+    .qr-form-table td:first-child:not([colspan]) {
+        margin-top: 8px;
+    }
+
+    .qr-create-button,
+    .qr-share-button {
+        width: 100%;
+    }
+}

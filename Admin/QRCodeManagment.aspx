@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="QRCodeManagment.aspx.cs" Inherits="ElectionCampaign.Admin.QRCodeManagment" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="QRCodeManagment.aspx.cs" Inherits="ElectionCampaign.Admin.QRCodeManagment" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     
     <link href="<%= ResolveUrl("~/Content/QRCodeManagment.css") %>" rel="stylesheet" />
@@ -9,7 +9,7 @@
         var qrHiddenFieldId = '<%= hfQRUrl.ClientID %>';
     </script>
 
-    <script src="<%= ResolveUrl("~/Scripts/QRCodeManagment.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/QRCodeManagment.js?v=2") %>"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
@@ -23,6 +23,7 @@
     <div class="qr-container">
 
         <h2 class="qr-title">QR Code Management</h2>
+        <asp:HiddenField ID="hfEventDataJson" runat="server" ClientIDMode="Static" />
 
         <hr />
 
@@ -41,15 +42,17 @@
                 </td>
 
                 <td>
-                    <asp:TextBox ID="txtEventName" runat="server"
+                    <asp:DropDownList ID="ddlEvent" runat="server"
                         CssClass="qr-input"
-                        placeholder="Enter Event Name"
-                        MaxLength="150"></asp:TextBox>
+                        ClientIDMode="Static"
+                        onchange="onQrEventSelected();">
+                    </asp:DropDownList>
 
-                    <asp:RequiredFieldValidator ID="rfvEventName"
+                    <asp:RequiredFieldValidator ID="rfvEvent"
                         runat="server"
-                        ControlToValidate="txtEventName"
-                        ErrorMessage="Please enter Event Name."
+                        ControlToValidate="ddlEvent"
+                        InitialValue=""
+                        ErrorMessage="Please select an Event."
                         ValidationGroup="QR"
                         ForeColor="Red"
                         Display="Dynamic">
@@ -67,7 +70,8 @@
                 <td>
                     <asp:TextBox ID="txtEventDate" runat="server"
                         TextMode="Date"
-                        CssClass="qr-input">
+                        CssClass="qr-input"
+                        ClientIDMode="Static">
                     </asp:TextBox>
 
                     <asp:RequiredFieldValidator ID="rfvEventDate"
@@ -91,6 +95,7 @@
                 <td>
                     <asp:TextBox ID="txtEventLocation" runat="server"
                         CssClass="qr-input"
+                        ClientIDMode="Static"
                         placeholder="Enter Event Location"
                         MaxLength="250">
                     </asp:TextBox>
@@ -115,7 +120,8 @@
 
                 <td>
                     <asp:DropDownList ID="ddlEventState" runat="server"
-                        CssClass="qr-input">
+                        CssClass="qr-input"
+                        ClientIDMode="Static">
 
                         <asp:ListItem Text="-- Select State / Union Territory --" Value=""></asp:ListItem>
                         

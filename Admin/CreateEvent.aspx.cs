@@ -98,8 +98,15 @@ namespace ElectionCampaign.Admin
                 txtEventName.Text = Convert.ToString(row["EventName"]);
                 txtEventDescription.Text = row["EventDescription"] == DBNull.Value
                     ? string.Empty : Convert.ToString(row["EventDescription"]);
-                txtState.Text = Convert.ToString(row["State"]);
-                txtLocation.Text = Convert.ToString(row["Location"]);
+                string savedState = Convert.ToString(row["State"]).Trim();
+                string savedLocation = Convert.ToString(row["Location"]).Trim();
+                string venuePart;
+                string districtPart;
+                SplitLocationAndDistrict(savedState, savedLocation, out venuePart, out districtPart);
+
+                SelectOrAddDropDownValue(ddlEventState, savedState);
+                hfEventDistrict.Value = districtPart;
+                txtLocation.Text = venuePart;
                 txtEventDate.Text = Convert.ToDateTime(row["EventDate"]).ToString("yyyy-MM-dd");
                 txtStartTime.Text = FormatTimeForInput(row["StartTime"]);
                 txtEndTime.Text = FormatTimeForInput(row["EndTime"]);
@@ -134,21 +141,104 @@ namespace ElectionCampaign.Admin
 
         private void SelectDropDownValue(System.Web.UI.WebControls.DropDownList list, string value)
         {
+            if (list.Items.FindByValue(value) != null)
+                list.SelectedValue = value;
+        }
+
+        private void SelectOrAddDropDownValue(System.Web.UI.WebControls.DropDownList list, string value)
+        {
             if (string.IsNullOrWhiteSpace(value))
                 return;
 
-            string normalized = value.Trim();
-            if (list.Items.FindByValue(normalized) != null)
+            System.Web.UI.WebControls.ListItem existing = null;
+            foreach (System.Web.UI.WebControls.ListItem item in list.Items)
             {
-                list.SelectedValue = normalized;
-                return;
+                if (string.Equals(item.Value, value, StringComparison.OrdinalIgnoreCase))
+                {
+                    existing = item;
+                    break;
+                }
             }
 
-            if (string.Equals(normalized, "Completed", StringComparison.OrdinalIgnoreCase) &&
-                list.Items.FindByValue("Complete") != null)
+            if (existing == null)
             {
-                list.SelectedValue = "Complete";
+                existing = new System.Web.UI.WebControls.ListItem(value, value);
+                list.Items.Add(existing);
             }
+
+            list.ClearSelection();
+            existing.Selected = true;
+        }
+
+        private static void SplitLocationAndDistrict(string state, string rawLocation, out string venue, out string district)
+        {
+            venue = rawLocation ?? string.Empty;
+            district = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(rawLocation))
+                return;
+
+            string[] knownDistricts = GetDistrictsForState(state);
+            int lastComma = rawLocation.LastIndexOf(',');
+            if (lastComma >= 0 && lastComma < rawLocation.Length - 1)
+            {
+                string tail = rawLocation.Substring(lastComma + 1).Trim();
+                foreach (string item in knownDistricts)
+                {
+                    if (string.Equals(item, tail, StringComparison.OrdinalIgnoreCase))
+                    {
+                        district = item;
+                        venue = rawLocation.Substring(0, lastComma).Trim();
+                        if (string.IsNullOrWhiteSpace(venue))
+                            venue = item;
+                        return;
+                    }
+                }
+            }
+
+            foreach (string item in knownDistricts)
+            {
+                if (string.Equals(item, rawLocation.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    district = item;
+                    venue = item;
+                    return;
+                }
+            }
+        }
+
+        private static string[] GetDistrictsForState(string state)
+        {
+            if (string.Equals(state, "Uttarakhand", StringComparison.OrdinalIgnoreCase))
+            {
+                return new[]
+                {
+                    "Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar",
+                    "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag",
+                    "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"
+                };
+            }
+
+            if (string.Equals(state, "Uttar Pradesh", StringComparison.OrdinalIgnoreCase))
+            {
+                return new[]
+                {
+                    "Agra", "Aligarh", "Ambedkar Nagar", "Amethi", "Amroha", "Auraiya", "Ayodhya",
+                    "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki",
+                    "Bareilly", "Basti", "Bhadohi", "Bijnor", "Budaun", "Bulandshahr", "Chandauli",
+                    "Chitrakoot", "Deoria", "Etah", "Etawah", "Farrukhabad", "Fatehpur", "Firozabad",
+                    "Gautam Buddha Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur",
+                    "Hapur", "Hardoi", "Hathras", "Jalaun", "Jaunpur", "Jhansi", "Kannauj",
+                    "Kanpur Dehat", "Kanpur Nagar", "Kasganj", "Kaushambi", "Kushinagar",
+                    "Lakhimpur Kheri", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri",
+                    "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit",
+                    "Pratapgarh", "Prayagraj", "Raebareli", "Rampur", "Saharanpur", "Sambhal",
+                    "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar",
+                    "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"
+                };
+            }
+
+            return new string[0];
         }
 
         private string FormatTimeForInput(object value)
@@ -202,19 +292,10 @@ namespace ElectionCampaign.Admin
                 return;
             }
 
-            try
+            string physicalPath = Server.MapPath(path);
+            if (!File.Exists(physicalPath))
             {
-                string physicalPath = Server.MapPath(path);
-                if (!File.Exists(physicalPath))
-                {
-                    lblNoPoster.Text = "Media file was not found: " + Path.GetFileName(path);
-                    lblNoPoster.Visible = true;
-                    return;
-                }
-            }
-            catch
-            {
-                lblNoPoster.Text = "Media file could not be resolved.";
+                lblNoPoster.Text = "Media file was not found: " + Path.GetFileName(path);
                 lblNoPoster.Visible = true;
                 return;
             }
@@ -235,7 +316,7 @@ namespace ElectionCampaign.Admin
         {
             txtEventName.ReadOnly = readOnly;
             txtEventDescription.ReadOnly = readOnly;
-            txtState.ReadOnly = readOnly;
+            ddlEventState.Enabled = !readOnly;
             txtLocation.ReadOnly = readOnly;
             txtEventDate.ReadOnly = readOnly;
             txtStartTime.ReadOnly = readOnly;
@@ -290,15 +371,27 @@ namespace ElectionCampaign.Admin
 
                 string eventName = txtEventName.Text.Trim();
                 string description = txtEventDescription.Text.Trim();
-                string state = txtState.Text.Trim();
-                string location = txtLocation.Text.Trim();
+                string state = ddlEventState.SelectedValue.Trim();
+                string district = !string.IsNullOrWhiteSpace(hfEventDistrict.Value)
+                    ? hfEventDistrict.Value.Trim()
+                    : (Request.Form["ddlEventDistrict"] ?? string.Empty).Trim();
+                string venue = txtLocation.Text.Trim();
 
                 if (string.IsNullOrWhiteSpace(eventName) ||
                     string.IsNullOrWhiteSpace(state) ||
-                    string.IsNullOrWhiteSpace(location))
+                    string.IsNullOrWhiteSpace(district) ||
+                    string.IsNullOrWhiteSpace(venue))
                 {
-                    ShowMessage("Please enter Event Title, State and Location.");
+                    ShowMessage("Please enter Event Title, State, District and Location.");
                     return;
+                }
+
+                string location = venue.IndexOf(district, StringComparison.OrdinalIgnoreCase) >= 0
+                    ? venue
+                    : venue + ", " + district;
+                if (location.Length > 150)
+                {
+                    location = location.Substring(0, 150);
                 }
 
                 DateTime eventDate;
@@ -331,7 +424,7 @@ namespace ElectionCampaign.Admin
                 }
 
                 string eventStatus = ddlNewEventStatus.SelectedValue;
-                if (eventStatus != "Active" && eventStatus != "Inactive" && eventStatus != "Complete")
+                if (eventStatus != "Active" && eventStatus != "Inactive")
                 {
                     ShowMessage("Please select a valid event status.");
                     return;
@@ -449,6 +542,7 @@ namespace ElectionCampaign.Admin
                     };
 
                     new Database().performOperation("sp_UpdateEvent", parameters);
+                    SyncEventDetailsToQRCodeManagment(savedEventId, eventName, eventDate.Date, location, state);
                 }
                 else
                 {
@@ -865,6 +959,49 @@ namespace ElectionCampaign.Admin
             }
         }
 
+        private void SyncEventDetailsToQRCodeManagment(
+            int eventId,
+            string eventName,
+            DateTime eventDate,
+            string location,
+            string state)
+        {
+            if (eventId <= 0)
+                return;
+
+            try
+            {
+                string cs = ConfigurationManager.ConnectionStrings["ElectionDB"] != null
+                    ? ConfigurationManager.ConnectionStrings["ElectionDB"].ConnectionString
+                    : string.Empty;
+
+                if (string.IsNullOrWhiteSpace(cs))
+                    return;
+
+                using (SqlConnection con = new SqlConnection(cs))
+                using (SqlCommand cmd = new SqlCommand(@"
+                    UPDATE dbo.QRCodeManagment
+                    SET EventName = @EventName,
+                        EventDate = @EventDate,
+                        EventLocation = @EventLocation,
+                        EventState = @EventState
+                    WHERE EventID = @EventID", con))
+                {
+                    cmd.Parameters.Add("@EventID", SqlDbType.Int).Value = eventId;
+                    cmd.Parameters.Add("@EventName", SqlDbType.NVarChar, 150).Value = eventName ?? string.Empty;
+                    cmd.Parameters.Add("@EventDate", SqlDbType.Date).Value = eventDate.Date;
+                    cmd.Parameters.Add("@EventLocation", SqlDbType.NVarChar, 250).Value = location ?? string.Empty;
+                    cmd.Parameters.Add("@EventState", SqlDbType.NVarChar, 100).Value = state ?? string.Empty;
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceWarning("SyncEventDetailsToQRCodeManagment warning: " + ex.Message);
+            }
+        }
+
         private void ShowMessage(string message)
         {
             string safeMessage = HttpUtility.JavaScriptStringEncode(message);
@@ -875,4 +1012,4 @@ namespace ElectionCampaign.Admin
                 true);
         }
     }
-}
+}     

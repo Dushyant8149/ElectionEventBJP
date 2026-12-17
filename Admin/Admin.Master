@@ -2,7 +2,7 @@
 <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="ElectionCampaign.Admin.Site1" %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head runat="server">
 
     <meta charset="utf-8" />
@@ -10,18 +10,23 @@
 
     <title><%: Page.Title %> | Election Campaign Admin</title>
 
+    <script src="<%= ResolveUrl("~/Scripts/theme-toggle.js?v=1") %>"></script>
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Bootstrap CSS -->
     <link href="<%= ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
 
     <!-- Admin Layout CSS -->
-    <link href="<%= ResolveUrl("~/Content/admin-layout.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/admin-layout.css?v=20261216") %>" rel="stylesheet" />
 
     <!-- Page Specific CSS -->
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+
+    <!-- Centralized Website Theme CSS -->
+    <link href="<%= ResolveUrl("~/Content/theme.css?v=5") %>" rel="stylesheet" />
 
 </head>
 
@@ -64,30 +69,79 @@
                                  alt="BJP Logo" />
                         </div>
                         <div class="party-details">
-                            <h2>BJP – Bharatiya Janata Party</h2>
+                            <h2>BJP &ndash; Bharatiya Janata Party</h2>
                             <span>Nikay Prakoshth, Uttarakhand</span>
                         </div>
                     </div>
 
                     <!-- HEADER ACTIONS -->
                     <div class="header-actions">
-                        <button type="button"
-                                class="notification-button"
-                                title="Notifications"
-                                aria-label="Notifications">
-                            <span class="notification-icon">&#128276;</span>
-                        </button>
+                        <label class="language-label" for="adminLanguage">Language</label>
+                        <select id="adminLanguage" class="language-select" aria-label="Language">
+                            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+                            <option value="en">English</option>
+                        </select>
 
-                        <div class="header-divider"></div>
+                        <div class="admin-profile-wrap" id="adminProfileWrap">
+                            <button type="button"
+                                    class="admin-profile"
+                                    id="adminProfileToggle"
+                                    onclick="toggleAdminProfileMenu(event)"
+                                    aria-haspopup="true"
+                                    aria-expanded="false">
+                                <span class="admin-user-icon">&#128100;</span>
+                                <div class="profile-details">
+                                    <strong>Admin</strong>
+                                    <span>Super Admin</span>
+                                </div>
+                                <span class="profile-arrow">&#9662;</span>
+                            </button>
+                            <div class="admin-profile-menu" id="adminProfileMenu" role="menu" aria-label="Admin Menu">
+                                <button type="button" class="admin-profile-menu-item" role="menuitem" onclick="openAdminAccountModal()">
+                                    <span class="menu-item-icon" aria-hidden="true">&#128100;</span>
+                                    <span>Account Settings</span>
+                                </button>
 
-                        <div class="admin-profile">
-                            <span class="admin-user-icon">&#128100;</span>
-                            <div class="profile-details">
-                                <strong>Admin</strong>
-                                <span>Super Admin</span>
+                                <div class="admin-menu-divider" role="separator"></div>
+                                <div class="admin-menu-section-title">Theme Settings</div>
+
+                                <button type="button"
+                                        class="admin-profile-menu-item theme-option-btn"
+                                        data-theme-choice="light"
+                                        role="menuitemradio"
+                                        aria-checked="true"
+                                        onclick="selectAdminTheme('light', event)">
+                                    <span class="menu-item-icon" aria-hidden="true">&#9728;</span>
+                                    <span>Light Mode</span>
+                                    <span class="theme-check" aria-hidden="true">&#10003;</span>
+                                </button>
+
+                                <button type="button"
+                                        class="admin-profile-menu-item theme-option-btn"
+                                        data-theme-choice="dark"
+                                        role="menuitemradio"
+                                        aria-checked="false"
+                                        onclick="selectAdminTheme('dark', event)">
+                                    <span class="menu-item-icon" aria-hidden="true">&#9790;</span>
+                                    <span>Dark Mode</span>
+                                    <span class="theme-check" aria-hidden="true">&#10003;</span>
+                                </button>
+
+                                <div class="admin-menu-divider" role="separator"></div>
+
+                                <button type="button" class="admin-profile-menu-item logout-item" role="menuitem" onclick="openAdminLogoutModal()">
+                                    <span class="menu-item-icon" aria-hidden="true">&#9099;</span>
+                                    <span>Logout</span>
+                                </button>
                             </div>
-                            <span class="profile-arrow">&#9662;</span>
                         </div>
+
+                        <asp:LinkButton ID="lnkLogout"
+                                        runat="server"
+                                        ClientIDMode="Static"
+                                        OnClick="btnLogout_Click"
+                                        CausesValidation="false"
+                                        style="display:none;" />
                     </div>
 
                 </div>
@@ -110,6 +164,11 @@
 
                         <div class="nav-heading">MAIN MENU</div>
 
+                        <a href="<%= ResolveUrl("~/Home.aspx") %>" class="sidebar-link">
+                            <span class="nav-icon">&#8962;</span>
+                            <span>Public Home</span>
+                        </a>
+
                         <a href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>"
                            class="<%= GetNavClass("~/Admin/Dashboard.aspx") %>">
 
@@ -123,6 +182,14 @@
 
                             <span class="nav-icon">&#9636;</span>
                             <span>Events</span>
+
+                        </a>
+
+                        <a href="<%= ResolveUrl("~/Admin/HomeMedia.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/HomeMedia.aspx") %>">
+
+                            <span class="nav-icon">&#9635;</span>
+                            <span>Home Banners</span>
 
                         </a>
 
@@ -141,6 +208,24 @@
 
                             <span class="nav-icon">&#9818;</span>
                             <span>Registrations</span>
+
+                        </a>
+
+                        <div class="nav-heading">ATTENDANCE</div>
+
+                        <a href="<%= ResolveUrl("~/Admin/AttendanceQR.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/AttendanceQR.aspx") %>">
+
+                            <span class="nav-icon">&#9638;</span>
+                            <span>Attendance QR</span>
+
+                        </a>
+
+                        <a href="<%= ResolveUrl("~/Admin/Attendance.aspx") %>"
+                           class="<%= GetNavClass("~/Admin/Attendance.aspx") %>">
+
+                            <span class="nav-icon">&#10003;</span>
+                            <span>Attendance</span>
 
                         </a>
 
@@ -198,7 +283,7 @@
                         </div>
 
                         <div>
-                            <h3>BJP – Bharatiya Janata Party</h3>
+                            <h3>BJP &ndash; Bharatiya Janata Party</h3>
                             <span>Nikay Prakoshth, Uttarakhand</span>
                         </div>
 
@@ -232,8 +317,8 @@
                         <strong>Follow Us</strong>
 
                         <span class="social-icon">f</span>
-                        <span class="social-icon">◎</span>
-                        <span class="social-icon">▶</span>
+                        <span class="social-icon">&#9678;</span>
+                        <span class="social-icon">&#9654;</span>
 
                     </div>
 
@@ -251,17 +336,68 @@
 
         </div>
 
+        <!-- ACCOUNT SETTINGS MODAL -->
+        <div class="admin-modal-overlay" id="adminAccountModal" role="dialog" aria-modal="true" aria-labelledby="adminAccountModalTitle" onclick="if (event.target === this) closeAdminAccountModal();">
+            <div class="admin-modal-card">
+                <div class="admin-modal-header">
+                    <div>
+                        <h3 class="admin-modal-title" id="adminAccountModalTitle">Account Settings</h3>
+                        <p class="admin-modal-subtitle">Signed-in administrator profile and portal preferences.</p>
+                    </div>
+                    <button type="button" class="admin-modal-close" aria-label="Close" onclick="closeAdminAccountModal()">&times;</button>
+                </div>
+                <div class="admin-modal-body">
+                    <div class="admin-account-row">
+                        <span>Signed-in Username</span>
+                        <strong><asp:Literal ID="litAccountUsername" runat="server" /></strong>
+                    </div>
+                    <div class="admin-account-row">
+                        <span>Role</span>
+                        <strong>Super Admin</strong>
+                    </div>
+                    <div class="admin-account-row">
+                        <span>Active Theme</span>
+                        <strong id="lblAccountActiveTheme">Light Mode</strong>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <a href="<%= ResolveUrl("~/Home.aspx") %>" class="admin-modal-btn-secondary">Public Home</a>
+                    <button type="button" class="admin-modal-btn-primary" onclick="closeAdminAccountModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGOUT CONFIRMATION MODAL -->
+        <div class="admin-modal-overlay" id="adminLogoutModal" role="dialog" aria-modal="true" aria-labelledby="adminLogoutModalTitle" onclick="if (event.target === this) closeAdminLogoutModal();">
+            <div class="admin-modal-card admin-modal-compact">
+                <div class="admin-modal-header">
+                    <div>
+                        <h3 class="admin-modal-title" id="adminLogoutModalTitle">Confirm Logout</h3>
+                    </div>
+                    <button type="button" class="admin-modal-close" aria-label="Close" onclick="closeAdminLogoutModal()">&times;</button>
+                </div>
+                <div class="admin-modal-body">
+                    <p>Are you sure you want to log out of the Admin Portal?</p>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-modal-btn-secondary" onclick="closeAdminLogoutModal()">Cancel</button>
+                    <button type="button" class="admin-modal-btn-danger" onclick="confirmAdminLogout()">Yes, Logout</button>
+                </div>
+            </div>
+        </div>
+
     </form>
 
     <!-- BOOTSTRAP JAVASCRIPT -->
     <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
 
     <!-- ADMIN LAYOUT JAVASCRIPT -->
-    <script src="<%= ResolveUrl("~/Scripts/admin-layout.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/admin-layout.js?v=4") %>"></script>
 
     <!-- PAGE SPECIFIC JAVASCRIPT -->
     <asp:ContentPlaceHolder ID="scripts" runat="server">
     </asp:ContentPlaceHolder>
+    <script src="<%= ResolveUrl("~/Scripts/language-toggle.js?v=15") %>"></script>
 
 </body>
 </html>

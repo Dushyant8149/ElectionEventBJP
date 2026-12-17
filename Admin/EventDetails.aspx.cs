@@ -56,15 +56,8 @@ namespace ElectionCampaign.Admin
                     description = "No event description has been added.";
                 }
 
-                if (eventDate.Date < DateTime.Today ||
-                    string.Equals(status, "Complete", StringComparison.OrdinalIgnoreCase))
-                {
-                    status = "Completed";
-                }
-                else if (string.IsNullOrWhiteSpace(status))
-                {
-                    status = "Active";
-                }
+                EventStatusHelper.SyncExpiredEvents(ds.Tables[0]);
+                status = EventStatusHelper.GetEffectiveStatus(row);
 
                 string statusClass = GetStatusClass(status);
                 string startTime = FormatTime(GetColumnObject(row, "StartTime"));
@@ -242,7 +235,6 @@ namespace ElectionCampaign.Admin
         {
             switch ((status ?? string.Empty).Trim().ToLowerInvariant())
             {
-                case "complete":
                 case "completed": return "completed";
                 case "inactive": return "inactive";
                 case "cancelled": return "cancelled";

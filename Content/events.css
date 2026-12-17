@@ -404,7 +404,7 @@ body {
 /* Action Buttons */
 .event-actions {
     white-space: nowrap;
-    min-width: 125px;
+    min-width: 164px;
 }
 
     .event-actions a,
@@ -444,6 +444,12 @@ body {
         background: #fee2e2;
         border-color: #dc2626;
         color: #b91c1c;
+    }
+
+    .event-actions button.event-complete-btn:hover {
+        background: #dcfce7;
+        border-color: #16a34a;
+        color: #15803d;
     }
 
 /* Table Footer */
@@ -1649,38 +1655,4 @@ body {
     .events-page select.event-filter {
         flex-basis: 42px;
     }
-}
-
-.events-page button.event-stat-btn {
-    width: 100%;
-    text-align: left;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.events-page button.event-stat-btn.is-active {
-    border-color: #ea580c !important;
-    background: #fff7ed;
-    box-shadow: 0 6px 16px rgba(234, 88, 12, .12);
-}
-
-.events-page button.event-stat-btn:focus-visible {
-    outline: 3px solid rgba(234, 88, 12, .24);
-    outline-offset: 2px;
-}
-
-.events-page .event-row-link {
-    color: inherit;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.events-page .event-row-title:hover {
-    color: #c2410c;
-    text-decoration: underline;
-}
-
-.events-page .event-actions a i,
-.events-page .event-actions button i {
-    pointer-events: none;
 }

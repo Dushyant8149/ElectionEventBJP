@@ -1,0 +1,250 @@
+{
+  "Items": [
+    {
+      "ImagePath": "~/Images/bjp-nikay-banner.jpeg",
+      "FileName": "bjp-nikay-banner.jpeg",
+      "SourceLabel": "Site Image",
+      "IsHeroSelected": true,
+      "IsSideSelected": false,
+      "DisplayOrder": 1,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Images/campaign-hero-banner.png",
+      "FileName": "campaign-hero-banner.png",
+      "SourceLabel": "Site Image",
+      "IsHeroSelected": true,
+      "IsSideSelected": false,
+      "DisplayOrder": 2,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Images/uttarakhand-campaign-poster.png",
+      "FileName": "uttarakhand-campaign-poster.png",
+      "SourceLabel": "Site Image",
+      "IsHeroSelected": true,
+      "IsSideSelected": false,
+      "DisplayOrder": 3,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/09f9bbc5192147799a42d752da65cac8.png",
+      "FileName": "09f9bbc5192147799a42d752da65cac8.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": true,
+      "IsSideSelected": false,
+      "DisplayOrder": 4,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/1bac48bad1454aa797b295363d4d4822.png",
+      "FileName": "1bac48bad1454aa797b295363d4d4822.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": true,
+      "IsSideSelected": false,
+      "DisplayOrder": 5,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/4197dd63aee44696b68dff167bae5da8.png",
+      "FileName": "4197dd63aee44696b68dff167bae5da8.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": true,
+      "IsSideSelected": false,
+      "DisplayOrder": 8,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/1eee0002447a41bb9d03f77546e6468f.png",
+      "FileName": "1eee0002447a41bb9d03f77546e6468f.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 6,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/34fdbff098cf4efaaf57191fce2225c5.png",
+      "FileName": "34fdbff098cf4efaaf57191fce2225c5.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 7,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/4aea74c2794040889db07cf32c1fe132.png",
+      "FileName": "4aea74c2794040889db07cf32c1fe132.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 9,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/640488f2eb9c43fd97abbdecb89273af.png",
+      "FileName": "640488f2eb9c43fd97abbdecb89273af.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 10,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/68b3f2a17aa14930a59c5350f9e285e3.png",
+      "FileName": "68b3f2a17aa14930a59c5350f9e285e3.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 11,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/77b78e49364e4a029eb1086aa6f678a4.png",
+      "FileName": "77b78e49364e4a029eb1086aa6f678a4.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 12,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/922dbb5582cd47d19662512bb4569e45.png",
+      "FileName": "922dbb5582cd47d19662512bb4569e45.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 14,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/a9ae9238cc44407e999412aaed51d58e.png",
+      "FileName": "a9ae9238cc44407e999412aaed51d58e.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 15,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/bda75c9c86024fbb997547dcfef89b0a.png",
+      "FileName": "bda75c9c86024fbb997547dcfef89b0a.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 16,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/d371212103b749019e27d8f2f66475aa.png",
+      "FileName": "d371212103b749019e27d8f2f66475aa.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 17,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/d4408e20daf14c5ca9917f2a708a1a8b.png",
+      "FileName": "d4408e20daf14c5ca9917f2a708a1a8b.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 18,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/d9159823da9d45b0bf283d33dea4e835.png",
+      "FileName": "d9159823da9d45b0bf283d33dea4e835.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 19,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/da9059fdb9e743a4addca3c7532ec46c.png",
+      "FileName": "da9059fdb9e743a4addca3c7532ec46c.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 20,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/f0d1b8d2ef094fcda367782462065f96.png",
+      "FileName": "f0d1b8d2ef094fcda367782462065f96.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 21,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/ff432ca6c42549e792a2474a9ef816ae.png",
+      "FileName": "ff432ca6c42549e792a2474a9ef816ae.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 22,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/Events/41190c63fe9b46dbbb096d6f8f3ded71.png",
+      "FileName": "41190c63fe9b46dbbb096d6f8f3ded71.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 23,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/4db6b959b02b4a6fa72365cb6211b543.png",
+      "FileName": "4db6b959b02b4a6fa72365cb6211b543.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 24,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/5199c91e651743069990b0dce1c5375c.png",
+      "FileName": "5199c91e651743069990b0dce1c5375c.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 25,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/2c75234905354d28aa8a42781e82ee79.png",
+      "FileName": "2c75234905354d28aa8a42781e82ee79.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 26,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/93c345434c614d968764f399671f48d3.png",
+      "FileName": "93c345434c614d968764f399671f48d3.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 27,
+      "CanDelete": true
+    },
+    {
+      "ImagePath": "~/Uploads/a9ecb199fbe14afab58526b9c1a62772.png",
+      "FileName": "a9ecb199fbe14afab58526b9c1a62772.png",
+      "SourceLabel": "Event Poster",
+      "IsHeroSelected": false,
+      "IsSideSelected": false,
+      "DisplayOrder": 28,
+      "CanDelete": true
+    }
+  ],
+  "ExcludedPaths": [
+    "~/Uploads/7a7c8ed6861d49a08c55c9f2619dc5ae.png"
+  ]
+}

@@ -1,14 +1,16 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CampaignPostDetails.aspx.cs" Inherits="ElectionCampaign.Admin.CampaignPostDetails" MaintainScrollPositionOnPostBack="false" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CampaignPostDetails.aspx.cs" Inherits="ElectionCampaign.Admin.CampaignPostDetails" MaintainScrollPositionOnPostBack="false" %>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="hi" xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Campaign Posts Management</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="campaign-post-details.css" rel="stylesheet" />
+    <script src="<%= ResolveUrl("~/Scripts/theme-toggle.js?v=1") %>"></script>
+    <link href="<%= ResolveUrl("~/Content/theme.css?v=1") %>" rel="stylesheet" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -24,6 +26,14 @@
                         <div class="brand-name">Election Campaign</div>
                         <div class="brand-subtitle">Campaign Management Portal</div>
                     </div>
+                </div>
+
+                <div class="language-switcher">
+                    <label class="language-label" for="postLanguage">Language</label>
+                    <select id="postLanguage" class="language-select" aria-label="Language">
+                        <option value="hi">हिन्दी</option>
+                        <option value="en">English</option>
+                    </select>
                 </div>
 
                 <div class="brand-right-artwork" aria-hidden="true">
@@ -528,5 +538,6 @@ var CampaignPostConfig = {
         };
     </script>
     <script src="campaign-post-details.js"></script>
+    <script src="<%= ResolveUrl("~/Scripts/language-toggle.js?v=11") %>"></script>
 </body>
 </html>

@@ -234,11 +234,16 @@
             });
 
             emptyMessage.hidden = visibleCount !== 0;
-            countLabel.textContent = "Showing " + visibleCount + " of " + rows.length + " recent events.";
+            if (document.documentElement.lang === "hi") {
+                countLabel.textContent = "हाल के " + rows.length + " कार्यक्रमों में से " + visibleCount + " दिखाए जा रहे हैं।";
+            } else {
+                countLabel.textContent = "Showing " + visibleCount + " of " + rows.length + " recent events.";
+            }
         }
 
         searchInput.addEventListener("input", applyFilters);
         statusSelect.addEventListener("change", applyFilters);
+        document.addEventListener("campaignlanguagechange", applyFilters);
         applyFilters();
     }
 

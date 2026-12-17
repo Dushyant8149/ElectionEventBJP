@@ -31,6 +31,37 @@ body {
     padding: 0;
 }
 
+html[lang="hi"] body {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.language-switcher {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+}
+
+.language-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.language-select {
+    min-height: 36px;
+    padding: 6px 26px 6px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #e85d00;
+    background: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .campaign-brandbar {
     position: relative;
     background: #ffffff;

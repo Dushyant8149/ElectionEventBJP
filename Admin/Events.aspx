@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link href="<%= ResolveUrl("~/Content/events.css?v=20261206-final") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/events.css?v=20261210") %>" rel="stylesheet" />
 
     <style>
         .event-poster-thumb {
@@ -356,45 +356,41 @@
 
         <div class="events-stats">
 
-            <button type="button" class="event-stat-card event-stat-btn" data-status-filter=""
-                onclick="filterByStatCard('');" title="Show all campaign events">
+            <div class="event-stat-card">
                 <div class="event-stat-icon orange"><i class="bi bi-calendar-event"></i></div>
                 <div>
                     <span>Total Events</span>
                     <h3><asp:Label ID="lblTotalEvents" runat="server" Text="0" /></h3>
                     <small>All campaign events</small>
                 </div>
-            </button>
+            </div>
 
-            <button type="button" class="event-stat-card event-stat-btn" data-status-filter="Active"
-                onclick="filterByStatCard('Active');" title="Filter active events">
+            <div class="event-stat-card">
                 <div class="event-stat-icon green"><i class="bi bi-check-circle"></i></div>
                 <div>
                     <span>Active Events</span>
                     <h3><asp:Label ID="lblActiveEvents" runat="server" Text="0" /></h3>
                     <small>Currently active</small>
                 </div>
-            </button>
+            </div>
 
-            <button type="button" class="event-stat-card event-stat-btn" data-status-filter="Upcoming"
-                onclick="filterByStatCard('Upcoming');" title="Filter upcoming events">
+            <div class="event-stat-card">
                 <div class="event-stat-icon blue"><i class="bi bi-calendar-plus"></i></div>
                 <div>
                     <span>Upcoming Events</span>
                     <h3><asp:Label ID="lblUpcomingEvents" runat="server" Text="0" /></h3>
                     <small>Scheduled events</small>
                 </div>
-            </button>
+            </div>
 
-            <button type="button" class="event-stat-card event-stat-btn" data-status-filter="Completed"
-                onclick="filterByStatCard('Completed');" title="Filter completed events">
+            <div class="event-stat-card">
                 <div class="event-stat-icon purple"><i class="bi bi-flag"></i></div>
                 <div>
                     <span>Completed Events</span>
                     <h3><asp:Label ID="lblCompletedEvents" runat="server" Text="0" /></h3>
                     <small>Past events</small>
                 </div>
-            </button>
+            </div>
 
         </div>
 
@@ -413,25 +409,21 @@
                     <i class="bi bi-search"></i>
                     <asp:TextBox ID="txtSearchEvent" runat="server"
                         CssClass="event-search"
-                        placeholder="Search by event name..."
-                        AutoPostBack="true"
-                        OnTextChanged="txtSearchEvent_TextChanged" />
+                        placeholder="Search by event name, location or state..."
+                        autocomplete="off" />
                 </div>
 
                 <asp:DropDownList ID="ddlEventStatus" runat="server"
-                    CssClass="event-filter"
-                    AutoPostBack="true"
-                    OnSelectedIndexChanged="ddlEventStatus_SelectedIndexChanged">
+                    CssClass="event-filter">
                     <asp:ListItem Text="All Status" Value="" />
                     <asp:ListItem Text="Active" Value="Active" />
-                    <asp:ListItem Text="Upcoming" Value="Upcoming" />
                     <asp:ListItem Text="Inactive" Value="Inactive" />
                     <asp:ListItem Text="Completed" Value="Completed" />
                 </asp:DropDownList>
             </div>
 
             <div class="table-responsive events-table-wrap" id="eventsTableWrap">
-                <table class="events-table">
+                <table class="events-table" id="eventsTable">
                     <thead>
                         <tr>
                             <th>Poster</th>
@@ -563,89 +555,148 @@ function goToEventSlide(index) {
     updateEventCarousel();
 }
 
+function updateEventsTableFooter(matchingCount) {
+    var wrapper = document.getElementById("eventsTableWrap");
+    var button = document.getElementById("eventsViewAllBtn");
+    var summary = document.getElementById("eventsRowsSummary");
+
+    if (!wrapper || !button) return;
+
+    if (matchingCount <= 5) {
+        wrapper.classList.remove("show-all-rows");
+    }
+
+    var isHindi = document.documentElement.lang === "hi";
+    var expanded = wrapper.classList.contains("show-all-rows");
+    button.style.display = matchingCount > 5 ? "inline-flex" : "none";
+    if (isHindi) {
+        button.innerHTML = expanded
+            ? 'कम दिखाएँ <i class="bi bi-arrow-up"></i>'
+            : 'सभी कार्यक्रम देखें <i class="bi bi-arrow-down"></i>';
+    } else {
+        button.innerHTML = expanded
+            ? 'Show fewer <i class="bi bi-arrow-up"></i>'
+            : 'View all events <i class="bi bi-arrow-down"></i>';
+    }
+
+    if (summary) {
+        if (matchingCount === 0) {
+            summary.textContent = isHindi
+                ? "दिखाने के लिए कोई कार्यक्रम नहीं है।"
+                : "No events to show.";
+        } else if (matchingCount > 5) {
+            if (isHindi) {
+                summary.textContent = expanded
+                    ? "खोज से मेल खाने वाले सभी कार्यक्रम दिखाए जा रहे हैं।"
+                    : "कुल " + matchingCount + " मेल खाते कार्यक्रमों में से पहले 5 दिखाए जा रहे हैं।";
+            } else {
+                summary.textContent = expanded
+                    ? "Showing all matching events."
+                    : "Showing the first 5 of " + matchingCount + " matching events.";
+            }
+        } else {
+            summary.textContent = isHindi
+                ? "कुल " + matchingCount + " कार्यक्रम दिखाए जा रहे हैं।"
+                : "Showing all " + matchingCount + " events.";
+        }
+    }
+}
+
+function getOrCreateFilterEmptyRow(tbody) {
+    var emptyRow = document.getElementById("eventsFilterEmptyRow");
+    if (!emptyRow && tbody) {
+        emptyRow = document.createElement("tr");
+        emptyRow.id = "eventsFilterEmptyRow";
+        emptyRow.className = "events-empty-row";
+        emptyRow.style.display = "none";
+        emptyRow.innerHTML = "<td colspan='8'><div class='events-empty-state'>" +
+            "<i class='bi bi-search'></i><h5>No matching events found</h5>" +
+            "<p>Try changing your search text or status filter.</p></div></td>";
+        tbody.appendChild(emptyRow);
+    }
+    return emptyRow;
+}
+
+function applyEventFilters() {
+    var wrapper = document.getElementById("eventsTableWrap");
+    var table = document.getElementById("eventsTable");
+    var searchInput = document.getElementById("<%= txtSearchEvent.ClientID %>");
+    var statusSelect = document.getElementById("<%= ddlEventStatus.ClientID %>");
+
+    if (!wrapper || !table) return;
+
+    var tbody = table.querySelector("tbody");
+    if (!tbody) return;
+
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-event-row='true']"));
+    if (!rows.length) {
+        updateEventsTableFooter(0);
+        return;
+    }
+
+    var searchText = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    var selectedStatus = statusSelect ? statusSelect.value.trim().toLowerCase() : "";
+    var matchingCount = 0;
+
+    rows.forEach(function (row) {
+        var searchable = (row.getAttribute("data-event-search") || row.textContent || "").toLowerCase();
+        var rowStatus = (row.getAttribute("data-event-status") || "").toLowerCase();
+        var matchesSearch = searchText === "" || searchable.indexOf(searchText) !== -1;
+        var matchesStatus = selectedStatus === "" || rowStatus === selectedStatus;
+        var isVisible = matchesSearch && matchesStatus;
+
+        if (isVisible) {
+            row.style.display = "";
+            row.classList.toggle("event-extra-row", matchingCount >= 5);
+            matchingCount++;
+        } else {
+            row.style.display = "none";
+            row.classList.remove("event-extra-row");
+        }
+    });
+
+    var filterEmptyRow = getOrCreateFilterEmptyRow(tbody);
+    if (filterEmptyRow) {
+        filterEmptyRow.style.display = matchingCount === 0 ? "" : "none";
+    }
+
+    updateEventsTableFooter(matchingCount);
+}
+
 function toggleEventRows() {
     var wrapper = document.getElementById("eventsTableWrap");
-    var button = document.getElementById("eventsViewAllBtn");
-    var summary = document.getElementById("eventsRowsSummary");
+    if (!wrapper) return;
 
-    if (!wrapper || !button) return;
-
-    var expanded = wrapper.classList.toggle("show-all-rows");
-    button.innerHTML = expanded
-        ? 'Show fewer <i class="bi bi-arrow-up"></i>'
-        : 'View all events <i class="bi bi-arrow-down"></i>';
-
-    if (summary) {
-        summary.textContent = expanded
-            ? "Showing all matching events."
-            : "Showing the first 5 events.";
-    }
+    wrapper.classList.toggle("show-all-rows");
+    applyEventFilters();
 }
-
-
 
 function initializeEventsTable() {
-    var wrapper = document.getElementById("eventsTableWrap");
-    var button = document.getElementById("eventsViewAllBtn");
-    var summary = document.getElementById("eventsRowsSummary");
+    var searchInput = document.getElementById("<%= txtSearchEvent.ClientID %>");
+    var statusSelect = document.getElementById("<%= ddlEventStatus.ClientID %>");
 
-    if (!wrapper || !button) return;
-
-    var extraRows = wrapper.querySelectorAll("tbody tr.event-extra-row");
-    var normalRows = wrapper.querySelectorAll("tbody tr:not(.event-extra-row):not(.events-empty-row)");
-    var totalRows = extraRows.length + normalRows.length;
-    var emptyState = wrapper.querySelector("tbody tr.events-empty-row");
-
-    button.style.display = extraRows.length > 0 ? "inline-flex" : "none";
-    if (summary) {
-        summary.textContent = emptyState
-            ? "No events to show."
-            : (totalRows > 5
-                ? "Showing the first 5 of " + totalRows + " matching events."
-                : "Showing all " + totalRows + " events.");
+    if (searchInput) {
+        searchInput.addEventListener("input", applyEventFilters);
+        searchInput.addEventListener("search", applyEventFilters);
+        searchInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                applyEventFilters();
+            }
+        });
     }
-}
 
-function filterByStatCard(statusValue) {
-    var ddl = document.getElementById("<%= ddlEventStatus.ClientID %>");
-    if (!ddl) return;
-
-    try {
-        sessionStorage.setItem("eventsScrollToTable", "1");
-    } catch (e) { }
-
-    ddl.value = statusValue || "";
-    if (typeof __doPostBack === "function") {
-        __doPostBack("<%= ddlEventStatus.UniqueID %>", "");
-    } else if (ddl.form) {
-        ddl.form.submit();
+    if (statusSelect) {
+        statusSelect.addEventListener("change", applyEventFilters);
     }
-}
 
-function updateStatCardActiveState() {
-    var ddl = document.getElementById("<%= ddlEventStatus.ClientID %>");
-    var activeFilter = ddl ? ddl.value : "";
-    var cards = document.querySelectorAll(".event-stat-btn[data-status-filter]");
-    cards.forEach(function (card) {
-        var cardFilter = card.getAttribute("data-status-filter") || "";
-        card.classList.toggle("is-active", cardFilter === activeFilter);
-    });
+    document.addEventListener("campaignlanguagechange", applyEventFilters);
+    applyEventFilters();
 }
 
 document.addEventListener("DOMContentLoaded", function () {
     initializeEventCarousel();
     initializeEventsTable();
-    updateStatCardActiveState();
-
-    try {
-        if (sessionStorage.getItem("eventsScrollToTable") === "1") {
-            sessionStorage.removeItem("eventsScrollToTable");
-            var section = document.getElementById("allEventsSection");
-            if (section) {
-                section.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-        }
-    } catch (e) { }
 });
 </script>
 </asp:Content>

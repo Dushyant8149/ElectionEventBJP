@@ -1,54 +1,87 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BarCode.aspx.cs" Inherits="ElectionCampaign.BarCode" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BarCode.aspx.cs" Inherits="ElectionCampaign.BarCode" %>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="hi" xmlns="http://www.w3.org/1999/xhtml">
 
 <head runat="server">
-    <title>Campaign Registration</title>
+    <title>&#2309;&#2349;&#2367;&#2351;&#2366;&#2344; &#2346;&#2306;&#2332;&#2368;&#2325;&#2352;&#2339;</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="<%= ResolveUrl("~/Content/BarCode.css") %>?v=3" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/BarCode.css") %>?v=6" rel="stylesheet" />
+    <script src="<%= ResolveUrl("~/Scripts/theme-toggle.js?v=1") %>"></script>
+    <link href="<%= ResolveUrl("~/Content/theme.css?v=4") %>" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="<%= ResolveUrl("~/Scripts/BarCode.js") %>?v=6"></script>
+    <script src="<%= ResolveUrl("~/Scripts/BarCode.js") %>?v=11"></script>
 </head>
 
 <body>
     <form id="form1" runat="server">
 
+        <header class="public-reg-header">
+            <div class="public-reg-header-inner">
+                <a href="<%= ResolveUrl("~/Home.aspx") %>" class="reg-brand">
+                    <span class="reg-brand-logo">
+                        <img src="<%= ResolveUrl("~/Images/lotus-emblem-tricolor.png") %>" alt="BJP" />
+                    </span>
+                    <span class="reg-brand-copy">
+                        <strong id="lblBrandTitle">&#2349;&#2366;&#2332;&#2346;&#2366; &ndash; &#2349;&#2366;&#2352;&#2340;&#2368;&#2351; &#2332;&#2344;&#2340;&#2366; &#2346;&#2366;&#2352;&#2381;&#2335;&#2368;</strong>
+                        <small id="lblBrandUnit">&#2344;&#2367;&#2325;&#2366;&#2351; &#2346;&#2381;&#2352;&#2325;&#2379;&#2359;&#2381;&#2336;, &#2313;&#2340;&#2381;&#2340;&#2352;&#2366;&#2326;&#2306;&#2337;</small>
+                    </span>
+                </a>
+                <a href="<%= ResolveUrl("~/Home.aspx") %>" class="reg-home-pill" id="lnkTopHome">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span id="lblTopHome">&#2361;&#2379;&#2350;</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="reg-page-stage">
+            <img src="<%= ResolveUrl("~/Images/uttarakhand-temple-skyline.png") %>"
+                 alt=""
+                 class="reg-skyline-bg"
+                 aria-hidden="true" />
+            <div class="reg-stage-content">
+
         <asp:PlaceHolder ID="phQR" runat="server">
             <table class="barcode-container" cellpadding="8" cellspacing="0">
                 <tr>
-                    <td align="center">
-                        <h2>Campaign Registration QR Code</h2>
-                        <asp:label ID="llbScan" runat="server">Scan QR Code to Join Our Campaign</asp:label>
+                    <td align="right">
+                        <select id="ddlLanguageQR" class="language-select" onchange="translateQRSection(this.value)">
+                            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+                            <option value="en">English</option>
+                        </select>
                     </td>
                 </tr>
                 <tr>
                     <td align="center">
-                        <table>
-                            <tr>
-                                <td id="qrcode"></td>
-                            </tr>
-                        </table>
+                        <h2 id="qrTitle">Campaign Registration QR Code</h2>
+                        <asp:label ID="llbScan" runat="server" ClientIDMode="Static">Scan QR Code to Join Our Campaign</asp:label>
                     </td>
                 </tr>
                 <tr>
                     <td align="center">
-                        <h3>Registration Link</h3>
+                        <div id="qrcode"></div>
                     </td>
                 </tr>
                 <tr>
                     <td align="center">
-                        <asp:HiddenField ID="hfJoinUrl" runat="server" />
+                        <h3 id="qrLinkHeading">Registration Link</h3>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">
+                        <asp:HiddenField ID="hfJoinUrl" runat="server" ClientIDMode="Static" />
                         <asp:HyperLink ID="lnkJoin" runat="server" Target="_blank"></asp:HyperLink>
                     </td>
                 </tr>
                 <tr>
                     <td align="center">
-                        <button type="button" onclick="downloadQR()">Download QR</button>
+                        <button type="button" id="btnDownloadQr" onclick="downloadQR()">Download QR</button>
                     </td>
                 </tr>
                 <tr>
                     <td align="center">
-                        <asp:HyperLink ID="lnkBack" runat="server" NavigateUrl="~/Default.aspx">Back to Dashboard
+                        <asp:HyperLink ID="lnkBack" runat="server" ClientIDMode="Static" NavigateUrl="~/Default.aspx">Back to Dashboard
                         </asp:HyperLink>
                     </td>
                 </tr>
@@ -65,10 +98,10 @@
                 <tr>
                     <td colspan="2" align="right">
                         <select id="ddlLanguage" class="language-select" onchange="changeLanguage(this.value)">
+                            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
                             <option value="en">English</option>
-                            <option value="hi">हिन्दी</option>
                         </select>
-                        <asp:HiddenField ID="hfLanguage" runat="server" ClientIDMode="Static" Value="en" />
+                        <asp:HiddenField ID="hfLanguage" runat="server" ClientIDMode="Static" Value="hi" />
                     </td>
                 </tr>
 
@@ -79,9 +112,9 @@
                 </tr>
                 <tr>
                     <td colspan="2" class="registration-hero">
-                        <span class="hero-badge">ONLINE REGISTRATION</span>
-                        <h2>Registration Form</h2>
-                        <p>Please complete the form below. Your registration details will be submitted securely.</p>
+                        <span id="heroBadge" class="hero-badge">ONLINE REGISTRATION</span>
+                        <h2 id="heroTitle">Registration Form</h2>
+                        <p id="heroSubtitle">Please complete the form below. Your registration details will be submitted securely.</p>
                     </td>
                 </tr>
                 <tr>
@@ -171,6 +204,8 @@
                 </tr>
             </table>
         </asp:PlaceHolder>
+            </div>
+        </main>
     </form>
 </body>
 

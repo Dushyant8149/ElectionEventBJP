@@ -58,19 +58,33 @@
                     </div>
 
                     <div class="event-form-group">
+                        <label for="<%= ddlEventState.ClientID %>">State <span>*</span></label>
+                        <asp:DropDownList ID="ddlEventState" runat="server" CssClass="event-input" onchange="onEventStateChange();">
+                            <asp:ListItem Text="Select State" Value="" />
+                            <asp:ListItem Text="Uttarakhand" Value="Uttarakhand" />
+                            <asp:ListItem Text="Uttar Pradesh" Value="Uttar Pradesh" />
+                        </asp:DropDownList>
+                    </div>
+
+                    <div class="event-form-group">
+                        <label for="ddlEventDistrict">District <span>*</span></label>
+                        <select id="ddlEventDistrict" name="ddlEventDistrict" class="event-input" onchange="syncEventDistrict();">
+                            <option value="">Select State first</option>
+                        </select>
+                        <asp:HiddenField ID="hfEventDistrict" runat="server" />
+                    </div>
+
+                    <div class="event-form-group">
                         <label for="<%= txtLocation.ClientID %>">Event Location / Venue <span>*</span></label>
                         <asp:TextBox ID="txtLocation" runat="server" CssClass="event-input" MaxLength="150" placeholder="Enter event location / address" />
                     </div>
-                    <div class="event-form-group">
-                        <label for="<%= txtState.ClientID %>">State <span>*</span></label>
-                        <asp:TextBox ID="txtState" runat="server" CssClass="event-input" MaxLength="100" placeholder="Enter state" />
-                    </div>
+
                     <div class="event-form-group">
                         <label for="<%= ddlNewEventStatus.ClientID %>">Event Status <span>*</span></label>
                         <asp:DropDownList ID="ddlNewEventStatus" runat="server" CssClass="event-input">
                             <asp:ListItem Text="Active" Value="Active" />
                             <asp:ListItem Text="Inactive" Value="Inactive" />
-                            <asp:ListItem Text="Complete" Value="Complete" />
+                            <asp:ListItem Text="Completed" Value="Completed" />
                         </asp:DropDownList>
                     </div>
                 </div>
@@ -173,6 +187,7 @@
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="scripts" runat="server">
+<script src="<%= ResolveUrl("~/Scripts/state-district.js?v=1") %>"></script>
 <script>
 (function () {
     /** @type {any} */
@@ -338,7 +353,8 @@ function updateEventPreview() {
             var start = field("<%= txtStartTime.ClientID %>");
             var end = field("<%= txtEndTime.ClientID %>");
             var location = field("<%= txtLocation.ClientID %>").trim();
-            var state = field("<%= txtState.ClientID %>").trim();
+            var district = field("ddlEventDistrict").trim() || field("<%= hfEventDistrict.ClientID %>").trim();
+            var state = field("<%= ddlEventState.ClientID %>").trim();
             var status = field("<%= ddlNewEventStatus.ClientID %>") || "Active";
 
             var previewTitle = byId("previewTitle");
@@ -361,6 +377,11 @@ function updateEventPreview() {
             }
 
             var completeLocation = location;
+            if (district && completeLocation.toLowerCase().indexOf(district.toLowerCase()) === -1) {
+                completeLocation = completeLocation
+                    ? completeLocation + ", " + district
+                    : district;
+            }
             if (state) {
                 completeLocation = completeLocation
                     ? completeLocation + ", " + state
@@ -399,7 +420,6 @@ function updateEventPreview() {
             if (badge) {
                 badge.textContent = status;
                 badge.classList.toggle("inactive", status.toLowerCase() === "inactive");
-                badge.classList.toggle("complete", status.toLowerCase() === "complete");
             }
         }
 
@@ -498,10 +518,50 @@ function previewSelectedMedia(input) {
             }
         }
 
+        function populateEventDistricts(preserveDistrict) {
+            var isHindi = document.documentElement.lang === "hi";
+            if (globalWindow.StateDistrictHelper) {
+                globalWindow.StateDistrictHelper.translateStateOptions("<%= ddlEventState.ClientID %>", isHindi);
+                globalWindow.StateDistrictHelper.populateDistricts({
+                    stateSelectId: "<%= ddlEventState.ClientID %>",
+                    districtSelectId: "ddlEventDistrict",
+                    hiddenDistrictId: "<%= hfEventDistrict.ClientID %>",
+                    preserveValue: preserveDistrict,
+                    isHindi: isHindi
+                });
+            }
+
+            var stateSelect = byId("<%= ddlEventState.ClientID %>");
+            var districtSelect = byId("ddlEventDistrict");
+            if (stateSelect && districtSelect) {
+                districtSelect.disabled = !!stateSelect.disabled;
+            }
+        }
+
+        function onEventStateChange() {
+            var hiddenDistrict = byId("<%= hfEventDistrict.ClientID %>");
+            if (hiddenDistrict) {
+                hiddenDistrict.value = "";
+            }
+            populateEventDistricts("");
+            updateEventPreview();
+        }
+
+        function syncEventDistrict() {
+            var districtSelect = byId("ddlEventDistrict");
+            var hiddenDistrict = byId("<%= hfEventDistrict.ClientID %>");
+            if (hiddenDistrict) {
+                hiddenDistrict.value = districtSelect ? districtSelect.value : "";
+            }
+            updateEventPreview();
+        }
+
         function initializeEventEditor() {
             var editor = byId("eventEditorPage");
             if (editor) { editor.style.display = "block"; }
 
+            var hiddenDistrict = byId("<%= hfEventDistrict.ClientID %>");
+            populateEventDistricts(hiddenDistrict ? hiddenDistrict.value : "");
             updateEventPreview();
             updateDescriptionCount();
             updateMediaAccept();
@@ -520,6 +580,13 @@ function previewSelectedMedia(input) {
             if (mediaType) {
                 mediaType.addEventListener("change", updateMediaAccept);
             }
+
+            document.addEventListener("campaignlanguagechange", function () {
+                var districtSelect = byId("ddlEventDistrict");
+                var currentDistrict = (districtSelect && districtSelect.value) ||
+                    (hiddenDistrict ? hiddenDistrict.value : "");
+                populateEventDistricts(currentDistrict);
+            });
 
         var file = byId("<%= fuEventPoster.ClientID %>");
         var drop = byId("eventUploadArea");
@@ -557,6 +624,8 @@ function previewSelectedMedia(input) {
     globalWindow.previewSelectedMedia = previewSelectedMedia;
     globalWindow.updateEventPreview = updateEventPreview;
     globalWindow.updateDescriptionCount = updateDescriptionCount;
+    globalWindow.onEventStateChange = onEventStateChange;
+    globalWindow.syncEventDistrict = syncEventDistrict;
 
 })(); 
 </script>

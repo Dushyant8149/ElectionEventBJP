@@ -1,8 +1,8 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ElectionCampaign.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ElectionCampaign.SiteMaster" %>
 
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="hi">
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,8 @@
 
     <webopt:bundlereference runat="server" path="~/Content/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <script src="<%= ResolveUrl("~/Scripts/theme-toggle.js?v=1") %>"></script>
+    <link href="<%= ResolveUrl("~/Content/theme.css?v=1") %>" rel="stylesheet" />
 
 </head>
 <body>
@@ -48,10 +50,14 @@
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Login">Login</a></li>
-
                     </ul>
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <select id="siteLanguage" class="form-select form-select-sm language-select" aria-label="Language" style="width: auto;">
+                            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -67,5 +73,6 @@
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
+    <script src="<%= ResolveUrl("~/Scripts/language-toggle.js?v=11") %>"></script>
 </body>
 </html>

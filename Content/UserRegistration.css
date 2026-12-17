@@ -3,23 +3,167 @@
 }
 
 body {
-    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
-    background: #f4f6fa;
+    font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(155deg, #fff6ec 0%, #ffe9d2 50%, #ffdfbe 100%);
     color: #1e293b;
     margin: 0;
-    padding: 24px 16px;
+    padding: 0;
+    min-height: 100vh;
+}
+
+body > form {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Public Campaign Top Header (Matches Home Page) */
+.public-reg-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 66px;
+    background: linear-gradient(105deg, #f45100 0%, #ff6500 52%, #ed4300 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 5px 18px rgba(190, 61, 0, 0.22);
+}
+
+.public-reg-header-inner {
+    width: min(1180px, calc(100% - 32px));
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.reg-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.reg-brand-logo {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.reg-brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.reg-brand-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.reg-brand-copy strong {
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reg-brand-copy small {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #fff3e8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reg-home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.reg-home-pill:hover {
+    background: #ffffff;
+    color: #df4300;
+    transform: translateY(-1px);
+}
+
+/* Campaign Stage & Skyline Backdrop */
+.reg-page-stage {
+    position: relative;
+    flex: 1 0 auto;
+    padding: 18px 14px 36px;
+    overflow: hidden;
+}
+
+.reg-page-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.65) 0%, transparent 50%),
+                radial-gradient(circle at 85% 82%, rgba(244, 91, 8, 0.14) 0%, transparent 52%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.reg-skyline-bg {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(920px, 98%);
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    filter: saturate(1.1) contrast(1.06);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.reg-stage-content {
+    position: relative;
+    z-index: 1;
 }
 
 /* Main QR & Form Card */
 .barcode-container {
     width: 520px;
     max-width: 96%;
-    margin: 28px auto;
-    padding: 20px 22px;
-    background: #ffffff;
+    margin: 10px auto 20px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.97);
     border-top: 5px solid #f15a00;
-    border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.09);
+    border-bottom: 4px solid #138808;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(153, 62, 0, 0.14), 0 4px 14px rgba(15, 23, 42, 0.06);
     border-spacing: 3px 10px;
 }
 
@@ -112,14 +256,15 @@ body {
 .barcode-container.form-table {
     width: 680px !important;
     max-width: 96%;
-    margin: 24px auto;
-    padding: 18px 22px;
+    margin: 6px auto 24px;
+    padding: 14px 22px 20px;
     table-layout: fixed !important;
-    border-spacing: 2px 10px;
-    background: #ffffff;
+    border-spacing: 2px 8px;
+    background: rgba(255, 255, 255, 0.97);
     border-top: 5px solid #f15a00;
-    border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.10);
+    border-bottom: 4px solid #138808;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(153, 62, 0, 0.14), 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
 .form-table col:first-child {
@@ -154,15 +299,34 @@ body {
     margin: 8px 0;
 }
 
-.form-table #formTitle {
-    text-align: center;
+.form-table .form-topbar-row td {
+    padding: 0 2px 4px !important;
 }
 
-.form-table #formSubtitle {
+.form-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.form-table #formTitle {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #0f172a;
+    text-align: left;
+}
+
+.form-table #formSubtitle,
+.form-table .section-heading {
     display: block;
     text-align: left;
-    font-size: 19px;
-    margin: 8px 0;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 8px 0 4px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #ffe4cc;
     color: #0f172a;
 }
 
@@ -172,45 +336,79 @@ body {
     font-size: 15px;
 }
 
-/* Registration Banner */
+.form-table td:first-child span.required-star {
+    color: #dc2626;
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+/* Registration Event Header Banner */
 .registration-hero {
     background: linear-gradient(120deg, #f15a00, #d94b00) !important;
     color: #ffffff !important;
     text-align: center;
-    border-radius: 12px;
+    border-radius: 10px;
 }
 
 .form-table td.registration-hero {
-    padding: 28px 20px 22px !important;
+    padding: 12px 16px !important;
     height: auto;
     overflow: visible;
-    border-radius: 12px;
+    border-radius: 10px;
 }
 
 .hero-badge {
     display: inline-block;
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 25px;
-    padding: 5px 14px;
-    margin-top: 4px;
+    padding: 2px 11px;
+    margin-top: 0;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
-    line-height: 1.5;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
 }
 
 .form-table td.registration-hero h2 {
     color: #ffffff !important;
-    font-size: 24px !important;
-    margin: 10px 0 8px !important;
+    font-size: 21px !important;
+    margin: 6px 0 8px !important;
+    line-height: 1.3;
 }
 
-.form-table td.registration-hero p {
+.hero-event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.hero-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 20px;
+    padding: 4px 11px;
     color: #ffffff !important;
-    font-size: 14px !important;
-    line-height: 1.6;
-    margin: 0;
+    font-size: 13px !important;
+    line-height: 1.35;
+}
+
+.hero-meta-chip .hero-meta-label {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 12.5px !important;
+    font-weight: 600;
+}
+
+.hero-meta-chip strong {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700;
 }
 
 /* Inputs */
@@ -265,8 +463,21 @@ body {
     color: #1e293b;
 }
 
-/* Submit Button */
-.form-table .submit-button {
+/* Submit & Cancel Actions */
+.form-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.form-table .submit-button,
+.barcode-container button.cancel-button,
+.form-table .cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: linear-gradient(100deg, #f45100, #ff6900) !important;
     color: #ffffff !important;
     padding: 12px 30px;
@@ -276,13 +487,18 @@ body {
     font-family: inherit;
     font-size: 15.5px;
     font-weight: 700;
+    line-height: 1.25;
     box-shadow: 0 4px 14px rgba(241, 90, 0, 0.26);
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-.form-table .submit-button:hover {
+.form-table .submit-button:hover,
+.barcode-container button.cancel-button:hover,
+.form-table .cancel-button:hover {
     background: linear-gradient(100deg, #d94600, #ea580c) !important;
+    color: #ffffff !important;
     transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
 }
 
 /* Language Dropdown */
@@ -305,19 +521,43 @@ body {
 /* Mobile Responsive */
 @media screen and (max-width: 600px) {
     body {
-        padding: 12px 8px;
+        padding: 0;
+    }
+
+    .public-reg-header-inner {
+        width: calc(100% - 20px);
+    }
+
+    .reg-brand-copy strong {
+        font-size: 14px;
+    }
+
+    .reg-brand-copy small {
+        font-size: 10.5px;
+    }
+
+    .reg-page-stage {
+        padding: 10px 8px 24px;
     }
 
     .barcode-container,
     .barcode-container.form-table {
         width: 100% !important;
         max-width: 100%;
-        margin: 10px auto;
-        padding: 14px 12px;
+        margin: 4px auto 12px;
+        padding: 10px 12px 14px;
     }
 
-    .form-table h2 {
-        font-size: 22px;
+    .form-table #formTitle {
+        font-size: 18px;
+    }
+
+    .form-table td.registration-hero {
+        padding: 10px 12px !important;
+    }
+
+    .form-table td.registration-hero h2 {
+        font-size: 18px !important;
     }
 
     .form-table #formSubtitle {
@@ -332,12 +572,94 @@ body {
         padding: 10px;
         font-size: 14px;
     }
+}
 
-    .form-table td.registration-hero {
-        padding: 22px 12px 18px !important;
-    }
+/* Registration Success Message Box */
+.success-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(3px);
+}
 
-    .form-table td.registration-hero h2 {
-        font-size: 20px !important;
+.success-modal-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px 24px 24px;
+    background: #ffffff;
+    border-top: 5px solid #16a34a;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    text-align: center;
+    animation: successModalPop 0.22s ease-out;
+}
+
+@keyframes successModalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
     }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.success-modal-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 60px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.18);
+}
+
+.success-modal-card h3 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.success-modal-card p {
+    margin: 0 0 20px;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #334155;
+}
+
+.success-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.success-modal-actions .submit-button,
+.success-modal-actions .cancel-button {
+    background: linear-gradient(100deg, #f45100, #ff6900) !important;
+    color: #ffffff !important;
+    padding: 10px 24px;
+    border: none !important;
+    border-radius: 25px !important;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(241, 90, 0, 0.24);
+}
+
+.success-modal-actions .submit-button:hover,
+.success-modal-actions .cancel-button:hover {
+    background: linear-gradient(100deg, #d94600, #ea580c) !important;
 }

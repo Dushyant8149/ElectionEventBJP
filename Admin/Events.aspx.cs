@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
@@ -25,12 +27,21 @@ namespace ElectionCampaign.Admin
 
         protected void Page_LoadComplete(object sender, EventArgs e)
         {
-            if (IsPostBack && Request.HttpMethod == "POST" &&
-                !string.IsNullOrEmpty(Request.Form["deleteEvent"]))
+            if (IsPostBack && Request.HttpMethod == "POST")
             {
                 int id;
-                if (int.TryParse(Request.Form["deleteEvent"], out id) && id > 0)
+                if (!string.IsNullOrEmpty(Request.Form["completeEvent"]) &&
+                    int.TryParse(Request.Form["completeEvent"], out id) && id > 0)
+                {
+                    CompleteEvent(id);
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(Request.Form["deleteEvent"]) &&
+                    int.TryParse(Request.Form["deleteEvent"], out id) && id > 0)
+                {
                     DeleteEvent(id);
+                }
             }
         }
 
@@ -40,6 +51,7 @@ namespace ElectionCampaign.Admin
             {
                 DataSet ds = new Database().getData("sp_GetAllEvents", null);
                 DataTable dt = ds != null && ds.Tables.Count > 0 ? ds.Tables[0] : new DataTable();
+                EventStatusHelper.SyncExpiredEvents(dt);
                 LoadEventStatistics(dt);
                 BindLatestEvents(dt);
                 BindEvents(dt);
@@ -89,11 +101,10 @@ namespace ElectionCampaign.Admin
             int id = Convert.ToInt32(row["EventID"]);
             string name = Convert.ToString(row["EventName"]);
             string location = Convert.ToString(row["Location"]);
-            string status = Convert.ToString(row["Status"]);
             DateTime date = Convert.ToDateTime(row["EventDate"]);
-            string displayStatus = IsEventCompleted(date, status) ? "Completed" : status;
-            string statusClass = displayStatus == "Active" ? "active" :
-                                 displayStatus == "Completed" ? "completed" : "inactive";
+            string displayStatus = EventStatusHelper.GetEffectiveStatus(row);
+            string statusClass = string.Equals(displayStatus, "Active", StringComparison.OrdinalIgnoreCase) ? "active" :
+                                 string.Equals(displayStatus, "Completed", StringComparison.OrdinalIgnoreCase) ? "completed" : "inactive";
 
             StringBuilder html = new StringBuilder();
             html.Append("<article class='latest-event-card'>");
@@ -119,25 +130,23 @@ namespace ElectionCampaign.Admin
                    "<p class='mb-0'>No events available yet.</p></div>";
         }
 
-        private static bool IsEventCompleted(DateTime date, string status)
-        {
-            return date.Date < DateTime.Today ||
-                   string.Equals(status, "Complete", StringComparison.OrdinalIgnoreCase) ||
-                   string.Equals(status, "Completed", StringComparison.OrdinalIgnoreCase);
-        }
-
         private void LoadEventStatistics(DataTable dt)
         {
             int total = dt.Rows.Count, active = 0, upcoming = 0, completed = 0;
             foreach (DataRow row in dt.Rows)
             {
-                DateTime date = Convert.ToDateTime(row["EventDate"]);
-                string status = Convert.ToString(row["Status"]);
-                if (IsEventCompleted(date, status)) completed++;
-                else if (string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase))
+                string effectiveStatus = EventStatusHelper.GetEffectiveStatus(row);
+                if (string.Equals(effectiveStatus, "Completed", StringComparison.OrdinalIgnoreCase))
+                {
+                    completed++;
+                }
+                else if (string.Equals(effectiveStatus, "Active", StringComparison.OrdinalIgnoreCase))
                 {
                     active++;
-                    if (date.Date > DateTime.Today) upcoming++;
+                    if (EventStatusHelper.IsUpcomingEvent(row))
+                    {
+                        upcoming++;
+                    }
                 }
             }
             lblTotalEvents.Text = total.ToString();
@@ -149,8 +158,6 @@ namespace ElectionCampaign.Admin
         private void BindEvents(DataTable dt)
         {
             StringBuilder html = new StringBuilder();
-            string search = txtSearchEvent.Text.Trim();
-            string filter = ddlEventStatus.SelectedValue;
             int count = 0;
 
             foreach (DataRow row in dt.Rows)
@@ -159,48 +166,40 @@ namespace ElectionCampaign.Admin
                 string name = Convert.ToString(row["EventName"]);
                 string state = Convert.ToString(row["State"]);
                 string location = Convert.ToString(row["Location"]);
-                string status = Convert.ToString(row["Status"]);
                 DateTime date = Convert.ToDateTime(row["EventDate"]);
+                string formattedDate = date.ToString("dd MMM yyyy");
+                string formattedTime = FormatTime(row["StartTime"]);
                 string poster = GetPosterPath(row);
-                string display = IsEventCompleted(date, status) ? "Completed" : status;
+                string display = EventStatusHelper.GetEffectiveStatus(row);
+                string searchText = string.Join(" ", name, state, location, formattedDate, formattedTime, display);
 
-                if (!string.IsNullOrEmpty(search) &&
-                    name.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) continue;
-
-                if (string.Equals(filter, "Upcoming", StringComparison.OrdinalIgnoreCase))
-                {
-                    if (!(date.Date > DateTime.Today &&
-                          string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase)))
-                        continue;
-                }
-                else if (!string.IsNullOrEmpty(filter) &&
-                         !string.Equals(display, filter, StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                string statusClass = display == "Active" ? "active" :
-                                     display == "Completed" ? "completed" : "inactive";
+                string statusClass = string.Equals(display, "Active", StringComparison.OrdinalIgnoreCase) ? "active" :
+                                     string.Equals(display, "Completed", StringComparison.OrdinalIgnoreCase) ? "completed" : "inactive";
                 string page = ResolveUrl("~/Admin/CreateEvent.aspx");
-                string detailsPage = ResolveUrl("~/Admin/EventDetails.aspx");
 
                 string rowClass = count >= 5 ? " class='event-extra-row'" : "";
-                html.Append("<tr" + rowClass + "><td><a class='event-row-link' href='" + detailsPage + "?id=" + id +
-                    "' title='View Event Details'>" + GetPosterHtml(poster) + "</a></td>");
-                html.Append("<td><a class='event-row-link event-row-title' href='" + detailsPage + "?id=" + id +
-                    "' title='View Event Details'>" + HttpUtility.HtmlEncode(name) + "</a></td>");
+                html.Append("<tr" + rowClass + " data-event-row='true' data-event-status='" +
+                    HttpUtility.HtmlAttributeEncode(display) + "' data-event-search='" +
+                    HttpUtility.HtmlAttributeEncode(searchText) + "'><td>" + GetPosterHtml(poster) + "</td>");
+                html.Append("<td>" + HttpUtility.HtmlEncode(name) + "</td>");
                 html.Append("<td>" + HttpUtility.HtmlEncode(state) + "</td>");
                 html.Append("<td>" + HttpUtility.HtmlEncode(location) + "</td>");
-                html.Append("<td>" + date.ToString("dd MMM yyyy") + "</td>");
-                html.Append("<td>" + FormatTime(row["StartTime"]) + "</td>");
+                html.Append("<td>" + formattedDate + "</td>");
+                html.Append("<td>" + formattedTime + "</td>");
                 html.Append("<td><span class='event-status " + statusClass + "'>" +
                     HttpUtility.HtmlEncode(display) + "</span></td><td class='event-actions'>");
                 html.Append("<a href='" + page + "?mode=view&id=" + id +
-                    "' title='View Event' aria-label='View Event'><i class='bi bi-eye'></i></a>");
+                    "' title='View Event'><i class='bi bi-eye'></i></a>");
                 html.Append("<a href='" + page + "?mode=edit&id=" + id +
-                    "' title='Edit Event' aria-label='Edit Event'><i class='bi bi-pencil-square'></i></a>");
+                    "' title='Edit Event'><i class='bi bi-pencil-square'></i></a>");
+                if (!string.Equals(display, "Completed", StringComparison.OrdinalIgnoreCase))
+                {
+                    html.Append("<button type='submit' name='completeEvent' value='" + id +
+                        "' class='event-complete-btn' title='Mark as Completed' onclick=\"return confirm('Are you sure you want to mark this event as completed?');\">" +
+                        "<i class='bi bi-check2-circle'></i></button>");
+                }
                 html.Append("<button type='submit' name='deleteEvent' value='" + id +
-                    "' title='Delete Event' aria-label='Delete Event' onclick=\"return confirm('Are you sure you want to delete this event?');\">" +
+                    "' title='Delete Event' onclick=\"return confirm('Are you sure you want to delete this event?');\">" +
                     "<i class='bi bi-trash'></i></button></td></tr>");
                 count++;
             }
@@ -259,29 +258,209 @@ namespace ElectionCampaign.Admin
                 "<p>Your campaign events will appear here.</p></div></td></tr>";
         }
 
+        private void CompleteEvent(int id)
+        {
+            try
+            {
+                if (EventStatusHelper.MarkEventCompletedById(id))
+                {
+                    Response.Redirect(ResolveUrl("~/Admin/Events.aspx"), false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
+                }
+
+                ShowMessage("Event not found.");
+                LoadEvents();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Complete Event Error: " + ex);
+                ShowMessage("Unable to mark this event as completed. Please check the database connection.");
+                LoadEvents();
+            }
+        }
+
         private void DeleteEvent(int id)
         {
             try
             {
-                SqlParameter[] parameters =
-                {
-                    new SqlParameter("@EventID", SqlDbType.Int)
-                    {
-                        Value = id
-                    }
-                };
+                string connectionString = ConfigurationManager.ConnectionStrings["ElectionDB"] != null
+                    ? ConfigurationManager.ConnectionStrings["ElectionDB"].ConnectionString
+                    : string.Empty;
 
-                // sp_DeleteEvent returns DeletedRows, so read it with getData().
-                DataSet ds = new Database().getData("sp_DeleteEvent", parameters);
+                if (string.IsNullOrWhiteSpace(connectionString))
+                {
+                    throw new InvalidOperationException("Database connection string is not configured.");
+                }
 
                 int deletedRows = 0;
 
-                if (ds != null &&
-                    ds.Tables.Count > 0 &&
-                    ds.Tables[0].Rows.Count > 0 &&
-                    ds.Tables[0].Columns.Contains("DeletedRows"))
+                using (SqlConnection con = new SqlConnection(connectionString))
                 {
-                    deletedRows = Convert.ToInt32(ds.Tables[0].Rows[0]["DeletedRows"]);
+                    con.Open();
+
+                    using (SqlTransaction tran = con.BeginTransaction())
+                    {
+                        try
+                        {
+                            string eventName = string.Empty;
+                            DateTime? eventDate = null;
+                            bool eventExists = false;
+
+                            using (SqlCommand lookupCmd = new SqlCommand(
+                                "SELECT EventName, EventDate FROM dbo.Events WHERE EventID = @EventID",
+                                con, tran))
+                            {
+                                lookupCmd.Parameters.Add("@EventID", SqlDbType.Int).Value = id;
+                                using (SqlDataReader dr = lookupCmd.ExecuteReader())
+                                {
+                                    if (dr.Read())
+                                    {
+                                        eventExists = true;
+                                        eventName = Convert.ToString(dr["EventName"]).Trim();
+                                        if (dr["EventDate"] != DBNull.Value)
+                                        {
+                                            eventDate = Convert.ToDateTime(dr["EventDate"]).Date;
+                                        }
+                                    }
+                                }
+                            }
+
+                            if (!eventExists)
+                            {
+                                tran.Rollback();
+                                ShowMessage("Event not found or it has already been deleted.");
+                                LoadEvents();
+                                return;
+                            }
+
+                            // Collect all QR codes belonging to this event (linked by EventID or legacy EventName+EventDate).
+                            List<int> matchingQrIds = new List<int>();
+                            using (SqlCommand qrLookupCmd = new SqlCommand(@"
+                                SELECT QRCodeID
+                                FROM dbo.QRCodeManagment
+                                WHERE EventID = @EventID
+                                   OR (
+                                       EventID IS NULL
+                                       AND LOWER(LTRIM(RTRIM(EventName))) = LOWER(LTRIM(RTRIM(@EventName)))
+                                       AND (@EventDate IS NULL OR EventDate = @EventDate)
+                                   )", con, tran))
+                            {
+                                qrLookupCmd.Parameters.Add("@EventID", SqlDbType.Int).Value = id;
+                                qrLookupCmd.Parameters.Add("@EventName", SqlDbType.NVarChar, 200).Value = eventName;
+                                qrLookupCmd.Parameters.Add("@EventDate", SqlDbType.Date).Value =
+                                    eventDate.HasValue ? (object)eventDate.Value : DBNull.Value;
+
+                                using (SqlDataReader qrDr = qrLookupCmd.ExecuteReader())
+                                {
+                                    while (qrDr.Read())
+                                    {
+                                        if (qrDr["QRCodeID"] != DBNull.Value)
+                                        {
+                                            matchingQrIds.Add(Convert.ToInt32(qrDr["QRCodeID"]));
+                                        }
+                                    }
+                                }
+                            }
+
+                            // 1. Delete registrations belonging to this event (or its QR codes).
+                            if (matchingQrIds.Count > 0)
+                            {
+                                List<string> qrParamNames = new List<string>();
+                                using (SqlCommand delMembersByQrCmd = new SqlCommand())
+                                {
+                                    delMembersByQrCmd.Connection = con;
+                                    delMembersByQrCmd.Transaction = tran;
+
+                                    for (int i = 0; i < matchingQrIds.Count; i++)
+                                    {
+                                        string paramName = "@QR_" + i;
+                                        qrParamNames.Add(paramName);
+                                        delMembersByQrCmd.Parameters.Add(paramName, SqlDbType.Int).Value = matchingQrIds[i];
+                                    }
+
+                                    delMembersByQrCmd.CommandText =
+                                        "DELETE FROM dbo.CampaignMembers WHERE QRCodeID IN (" +
+                                        string.Join(",", qrParamNames) + ")";
+                                    delMembersByQrCmd.ExecuteNonQuery();
+                                }
+                            }
+
+                            using (SqlCommand delMembersCmd = new SqlCommand(@"
+                                DELETE FROM dbo.CampaignMembers
+                                WHERE (
+                                    EventID = @EventID
+                                    AND (
+                                        QRCodeID IS NULL
+                                        OR QRCodeID <> EventID
+                                        OR LOWER(LTRIM(RTRIM(ISNULL(EventName, N'')))) = LOWER(LTRIM(RTRIM(@EventName)))
+                                        OR (LEN(LTRIM(RTRIM(ISNULL(EventName, N'')))) >= 40
+                                            AND LOWER(LTRIM(RTRIM(@EventName))) LIKE LOWER(LTRIM(RTRIM(EventName))) + N'%')
+                                    )
+                                )
+                                OR (
+                                    EventID IS NULL
+                                    AND QRCodeID IS NULL
+                                    AND LOWER(LTRIM(RTRIM(ISNULL(EventName, N'')))) = LOWER(LTRIM(RTRIM(@EventName)))
+                                    AND (@EventDate IS NULL OR EventDate = @EventDate)
+                                )", con, tran))
+                            {
+                                delMembersCmd.Parameters.Add("@EventID", SqlDbType.Int).Value = id;
+                                delMembersCmd.Parameters.Add("@EventName", SqlDbType.NVarChar, 200).Value = eventName;
+                                delMembersCmd.Parameters.Add("@EventDate", SqlDbType.Date).Value =
+                                    eventDate.HasValue ? (object)eventDate.Value : DBNull.Value;
+                                delMembersCmd.ExecuteNonQuery();
+                            }
+
+                            // 2. Delete QR codes associated with this event.
+                            if (matchingQrIds.Count > 0)
+                            {
+                                List<string> qrParamNames = new List<string>();
+                                using (SqlCommand delQrByIdCmd = new SqlCommand())
+                                {
+                                    delQrByIdCmd.Connection = con;
+                                    delQrByIdCmd.Transaction = tran;
+
+                                    for (int i = 0; i < matchingQrIds.Count; i++)
+                                    {
+                                        string paramName = "@DelQR_" + i;
+                                        qrParamNames.Add(paramName);
+                                        delQrByIdCmd.Parameters.Add(paramName, SqlDbType.Int).Value = matchingQrIds[i];
+                                    }
+
+                                    delQrByIdCmd.CommandText =
+                                        "DELETE FROM dbo.QRCodeManagment WHERE EventID = @EventID OR QRCodeID IN (" +
+                                        string.Join(",", qrParamNames) + ")";
+                                    delQrByIdCmd.Parameters.Add("@EventID", SqlDbType.Int).Value = id;
+                                    delQrByIdCmd.ExecuteNonQuery();
+                                }
+                            }
+                            else
+                            {
+                                using (SqlCommand delQrCmd = new SqlCommand(
+                                    "DELETE FROM dbo.QRCodeManagment WHERE EventID = @EventID", con, tran))
+                                {
+                                    delQrCmd.Parameters.Add("@EventID", SqlDbType.Int).Value = id;
+                                    delQrCmd.ExecuteNonQuery();
+                                }
+                            }
+
+                            // 3. Delete master event record.
+                            using (SqlCommand delEventCmd = new SqlCommand(
+                                "DELETE FROM dbo.Events WHERE EventID = @EventID", con, tran))
+                            {
+                                delEventCmd.Parameters.Add("@EventID", SqlDbType.Int).Value = id;
+                                deletedRows = delEventCmd.ExecuteNonQuery();
+                            }
+
+                            tran.Commit();
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
                 }
 
                 if (deletedRows > 0)
@@ -298,7 +477,7 @@ namespace ElectionCampaign.Admin
             {
                 System.Diagnostics.Trace.TraceError("Delete Event Error: " + ex);
 
-                ShowMessage("Unable to delete this event. Please check the database connection and sp_DeleteEvent procedure.");
+                ShowMessage("Unable to delete this event. Please check the database connection.");
                 LoadEvents();
             }
         }

@@ -35,6 +35,7 @@ namespace ElectionCampaign.Admin
                 }
 
                 DataTable table = ds.Tables[0];
+                EventStatusHelper.SyncExpiredEvents(table);
                 DataView view = new DataView(table);
 
                 if (table.Columns.Contains("CreatedDate"))
@@ -59,10 +60,7 @@ namespace ElectionCampaign.Admin
                     if (string.IsNullOrWhiteSpace(description))
                         description = "Explore this campaign event and stay updated with the latest information.";
 
-                    string displayStatus = (hasEventDate && eventDate.Date < DateTime.Today) ||
-                        string.Equals(status, "Complete", StringComparison.OrdinalIgnoreCase)
-                        ? "Completed" : status;
-                    if (string.IsNullOrWhiteSpace(displayStatus)) displayStatus = "Active";
+                    string displayStatus = EventStatusHelper.GetEffectiveStatus(row);
 
                     string statusClass = GetStatusClass(displayStatus);
                     string detailUrl = ResolveUrl("~/Admin/EventDetails.aspx?id=" + eventId);
@@ -153,7 +151,6 @@ namespace ElectionCampaign.Admin
 
             switch (status.Trim().ToLowerInvariant())
             {
-                case "complete":
                 case "completed": return "completed";
                 case "inactive": return "inactive";
                 case "cancelled": return "cancelled";

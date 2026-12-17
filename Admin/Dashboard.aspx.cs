@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 
 namespace ElectionCampaign.Admin
@@ -43,6 +43,42 @@ namespace ElectionCampaign.Admin
             try
             {
                 Database db = new Database();
+                DataSet allEventsDs = db.getData("sp_GetAllEvents", null);
+
+                if (allEventsDs != null && allEventsDs.Tables.Count > 0)
+                {
+                    DataTable dt = allEventsDs.Tables[0];
+                    EventStatusHelper.SyncExpiredEvents(dt);
+
+                    int total = dt.Rows.Count;
+                    int active = 0;
+                    int upcoming = 0;
+                    int completed = 0;
+
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        string effectiveStatus = EventStatusHelper.GetEffectiveStatus(row);
+                        if (string.Equals(effectiveStatus, "Completed", StringComparison.OrdinalIgnoreCase))
+                        {
+                            completed++;
+                        }
+                        else if (string.Equals(effectiveStatus, "Active", StringComparison.OrdinalIgnoreCase))
+                        {
+                            active++;
+                            if (EventStatusHelper.IsUpcomingEvent(row))
+                            {
+                                upcoming++;
+                            }
+                        }
+                    }
+
+                    lblTotalEvents.Text = total.ToString();
+                    lblActiveEvents.Text = active.ToString();
+                    lblUpcomingEvents.Text = upcoming.ToString();
+                    lblCompletedEvents.Text = completed.ToString();
+                    return;
+                }
+
                 DataSet ds = db.getData("sp_GetDashboardCounts", null);
 
                 if (ds == null || ds.Tables.Count == 0 ||
@@ -52,12 +88,12 @@ namespace ElectionCampaign.Admin
                 }
 
                 DataTable table = ds.Tables[0];
-                DataRow row = table.Rows[0];
+                DataRow countRow = table.Rows[0];
 
-                SetCountLabel(table, row, "TotalEvents", lblTotalEvents);
-                SetCountLabel(table, row, "ActiveEvents", lblActiveEvents);
-                SetCountLabel(table, row, "UpcomingEvents", lblUpcomingEvents);
-                SetCountLabel(table, row, "CompletedEvents", lblCompletedEvents);
+                SetCountLabel(table, countRow, "TotalEvents", lblTotalEvents);
+                SetCountLabel(table, countRow, "ActiveEvents", lblActiveEvents);
+                SetCountLabel(table, countRow, "UpcomingEvents", lblUpcomingEvents);
+                SetCountLabel(table, countRow, "CompletedEvents", lblCompletedEvents);
             }
             catch (Exception ex)
             {
@@ -123,26 +159,14 @@ namespace ElectionCampaign.Admin
 
         private void ApplyEventDisplayStatus(DataTable dt)
         {
-            if (dt == null ||
-                !dt.Columns.Contains("EventDate") ||
-                !dt.Columns.Contains("Status"))
+            if (dt == null || !dt.Columns.Contains("Status"))
             {
                 return;
             }
 
             foreach (DataRow row in dt.Rows)
             {
-                if (row["EventDate"] == DBNull.Value)
-                {
-                    continue;
-                }
-
-                DateTime eventDate = Convert.ToDateTime(row["EventDate"]);
-
-                if (eventDate.Date < DateTime.Today)
-                {
-                    row["Status"] = "Completed";
-                }
+                row["Status"] = EventStatusHelper.GetEffectiveStatus(row);
             }
         }
 
@@ -153,6 +177,11 @@ namespace ElectionCampaign.Admin
             if (string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase))
             {
                 return "published";
+            }
+
+            if (string.Equals(status, "Completed", StringComparison.OrdinalIgnoreCase))
+            {
+                return "completed";
             }
 
             return "draft";

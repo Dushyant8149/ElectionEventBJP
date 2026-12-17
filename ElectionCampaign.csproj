@@ -175,10 +175,17 @@
     <Content Include="Admin\Dashboard.aspx" />
     <Content Include="Admin\EventDetails.aspx" />
     <Content Include="Admin\Events.aspx" />
+    <Content Include="Admin\Attendance.aspx" />
+    <Content Include="Admin\AttendanceQR.aspx" />
+    <Content Include="Admin\EventAttendance.aspx" />
+    <Content Include="Admin\EventRegistrations.aspx" />
+    <Content Include="Admin\HomeMedia.aspx" />
     <Content Include="Admin\QRCodeManagment.aspx" />
+    <Content Include="Admin\Registrations.aspx" />
     <Content Include="Admin\whatsappbrodcast.aspx" />
     <Content Include="BarCode.aspx" />
     <Content Include="Content\admin-layout.css" />
+    <Content Include="Content\theme.css" />
     <Content Include="Content\BarCode.css" />
     <Content Include="Content\dashboard.css" />
     <Content Include="Content\events-create-page.css" />
@@ -187,6 +194,8 @@
     <Content Include="Content\login.css" />
     <Content Include="Content\QRCodeManagment.css" />
     <Content Include="Content\UserRegistration.css" />
+    <Content Include="EventDetails.aspx" />
+    <Content Include="Events.aspx" />
     <Content Include="Home.aspx" />
     <Content Include="Images\bjp-nikay-banner.jpeg" />
     <Content Include="Images\campaign-hero-banner.png" />
@@ -197,8 +206,11 @@
     <Content Include="Images\uttarakhand-temple-skyline.png" />
     <Content Include="Login.aspx" />
     <Content Include="Scripts\admin-layout.js" />
+    <Content Include="Scripts\language-toggle.js" />
+    <Content Include="Scripts\theme-toggle.js" />
     <Content Include="Scripts\BarCode.js" />
     <Content Include="Scripts\QRCodeManagment.js" />
+    <Content Include="Scripts\state-district.js" />
     <Content Include="Scripts\UserRegistration.js" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
@@ -218,6 +230,7 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
+    <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\bootstrap.bundle.js" />
@@ -333,12 +346,56 @@
     <Compile Include="Admin\Events.aspx.designer.cs">
       <DependentUpon>Events.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\EventStatusHelper.cs" />
+    <Compile Include="Admin\HomeMedia.aspx.cs">
+      <DependentUpon>HomeMedia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\HomeMedia.aspx.designer.cs">
+      <DependentUpon>HomeMedia.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\QRCodeManagment.aspx.cs">
       <DependentUpon>QRCodeManagment.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Admin\QRCodeManagment.aspx.designer.cs">
       <DependentUpon>QRCodeManagment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Attendance.aspx.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Attendance.aspx.designer.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AttendanceQR.aspx.cs">
+      <DependentUpon>AttendanceQR.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AttendanceQR.aspx.designer.cs">
+      <DependentUpon>AttendanceQR.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\EventAttendance.aspx.cs">
+      <DependentUpon>EventAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\EventAttendance.aspx.designer.cs">
+      <DependentUpon>EventAttendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\EventRegistrations.aspx.cs">
+      <DependentUpon>EventRegistrations.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\EventRegistrations.aspx.designer.cs">
+      <DependentUpon>EventRegistrations.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\RegistrationCatalogHelper.cs" />
+    <Compile Include="Admin\Registrations.aspx.cs">
+      <DependentUpon>Registrations.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Registrations.aspx.designer.cs">
+      <DependentUpon>Registrations.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\whatsappbrodcast.aspx.cs">
       <DependentUpon>whatsappbrodcast.aspx</DependentUpon>
@@ -371,6 +428,27 @@
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
     <Compile Include="Database.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EventDetails.aspx.cs">
+      <DependentUpon>EventDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EventDetails.aspx.designer.cs">
+      <DependentUpon>EventDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Events.aspx.cs">
+      <DependentUpon>Events.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Events.aspx.designer.cs">
+      <DependentUpon>Events.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -391,6 +469,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AttachmentStorageHelper.cs" />
     <Compile Include="Services\ExcelContactHelper.cs" />
+    <Compile Include="Services\HomeMediaService.cs" />
     <Compile Include="Services\WhatsAppCloudService.cs" />
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>

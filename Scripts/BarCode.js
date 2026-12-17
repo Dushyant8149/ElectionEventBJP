@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
     var url = document.getElementById("hfJoinUrl");
     var qr = document.getElementById("qrcode");
@@ -14,21 +14,91 @@
         });
     }
 
+    var storageKey = "electionCampaignLanguage";
+    var storageVersionKey = "electionCampaignLanguageVersion";
+    var storageVersion = "3";
+    var savedLang = null;
+    try {
+        if (window.localStorage.getItem(storageVersionKey) !== storageVersion) {
+            window.localStorage.setItem(storageKey, "hi");
+            window.localStorage.setItem(storageVersionKey, storageVersion);
+        }
+        savedLang = window.localStorage.getItem(storageKey);
+    } catch (e) { }
+
     var lang = document.getElementById("hfLanguage");
     var ddl = document.getElementById("ddlLanguage");
+    var ddlQr = document.getElementById("ddlLanguageQR");
+    var activeLang = savedLang === "en"
+        ? "en"
+        : (savedLang === "hi"
+            ? "hi"
+            : ((lang && lang.value === "en") ? "en" : "hi"));
 
-    if (lang && ddl) {
-        ddl.value = lang.value || "en";
-        changeLanguage(ddl.value);
+    if (ddl) {
+        ddl.value = activeLang;
+        changeLanguage(activeLang);
+    } else {
+        if (ddlQr) {
+            ddlQr.value = activeLang;
+        }
+        translateQRSection(activeLang);
     }
 })
+
+function isHindiActive() {
+    var lang = document.getElementById("hfLanguage");
+    if (lang && (lang.value === "hi" || lang.value === "en")) {
+        return lang.value === "hi";
+    }
+    try {
+        return window.localStorage.getItem("electionCampaignLanguage") !== "en";
+    } catch (e) {
+        return true;
+    }
+}
+
+function translateQRSection(lang) {
+    var resolved = lang === "en" ? "en" : "hi";
+    var hi = resolved === "hi";
+    var hidden = document.getElementById("hfLanguage");
+    if (hidden) {
+        hidden.value = resolved;
+    }
+    var ddlQr = document.getElementById("ddlLanguageQR");
+    if (ddlQr) {
+        ddlQr.value = resolved;
+    }
+    try {
+        window.localStorage.setItem("electionCampaignLanguage", resolved);
+        window.localStorage.setItem("electionCampaignLanguageVersion", "3");
+    } catch (e) { }
+    document.documentElement.lang = resolved;
+    document.title = hi ? "अभियान पंजीकरण" : "Campaign Registration";
+
+    var setText = function (id, text) {
+        var el = document.getElementById(id);
+        if (el) {
+            el.innerText = text;
+        }
+    };
+
+    setText("lblBrandTitle", hi ? "भाजपा – भारतीय जनता पार्टी" : "BJP – Bharatiya Janata Party");
+    setText("lblBrandUnit", hi ? "निकाय प्रकोष्ठ, उत्तराखंड" : "Nikay Prakoshth, Uttarakhand");
+    setText("lblTopHome", hi ? "होम" : "Home");
+    setText("qrTitle", hi ? "अभियान पंजीकरण क्यूआर कोड" : "Campaign Registration QR Code");
+    setText("llbScan", hi ? "हमारे अभियान से जुड़ने के लिए क्यूआर कोड स्कैन करें" : "Scan QR Code to Join Our Campaign");
+    setText("qrLinkHeading", hi ? "पंजीकरण लिंक" : "Registration Link");
+    setText("btnDownloadQr", hi ? "क्यूआर डाउनलोड करें" : "Download QR");
+    setText("lnkBack", hi ? "डैशबोर्ड पर वापस जाएँ" : "Back to Dashboard");
+}
 
 function downloadQR() {
 
     var qr = document.querySelector("#qrcode canvas");
 
     if (!qr) {
-        alert("QR Code not generated!");
+        alert(isHindiActive() ? "क्यूआर कोड जनरेट नहीं हुआ!" : "QR Code not generated!");
         return;
     }
 
@@ -49,9 +119,9 @@ function copyJoinLink() {
     if (navigator.clipboard && window.isSecureContext) {
 
         navigator.clipboard.writeText(url).then(function () {
-            alert("Link Copied Successfully!");
+            alert(isHindiActive() ? "लिंक सफलतापूर्वक कॉपी हो गया!" : "Link Copied Successfully!");
         }).catch(function () {
-            alert("Unable to copy link.");
+            alert(isHindiActive() ? "लिंक कॉपी नहीं हो सका।" : "Unable to copy link.");
         });
 
     } else {
@@ -66,7 +136,7 @@ function copyJoinLink() {
 
         document.body.removeChild(input);
 
-        alert("Link Copied Successfully!");
+        alert(isHindiActive() ? "लिंक सफलतापूर्वक कॉपी हो गया!" : "Link Copied Successfully!");
     }
 }
 
@@ -109,15 +179,22 @@ function validateForm() {
 
 function changeLanguage(lang) {
 
-    var hi = lang === "hi";
+    var hi = lang !== "en";
+    var resolved = hi ? "hi" : "en";
 
     var hidden = document.getElementById("hfLanguage");
 
     if (hidden) {
-        hidden.value = lang;
+        hidden.value = resolved;
     }
 
-    document.documentElement.lang = lang;
+    try {
+        window.localStorage.setItem("electionCampaignLanguage", resolved);
+        window.localStorage.setItem("electionCampaignLanguageVersion", "3");
+    } catch (e) { }
+
+    document.documentElement.lang = resolved;
+    document.title = hi ? "अभियान पंजीकरण" : "Campaign Registration";
 
     var fields = [
         "TxtFullName",
@@ -157,8 +234,19 @@ function changeLanguage(lang) {
     };
 
  
+    setText("lblBrandTitle", hi ? "भाजपा – भारतीय जनता पार्टी" : "BJP – Bharatiya Janata Party");
+    setText("lblBrandUnit", hi ? "निकाय प्रकोष्ठ, उत्तराखंड" : "Nikay Prakoshth, Uttarakhand");
+    setText("lblTopHome", hi ? "होम" : "Home");
+
     setText("formTitle",
         hi ? "हमारे अभियान से जुड़ें" : "Join Our Campaign");
+
+    setText("heroBadge",
+        hi ? "ऑनलाइन पंजीकरण" : "ONLINE REGISTRATION");
+    setText("heroTitle",
+        hi ? "पंजीकरण फ़ॉर्म" : "Registration Form");
+    setText("heroSubtitle",
+        hi ? "कृपया नीचे दिया गया फ़ॉर्म भरें। आपकी पंजीकरण जानकारी सुरक्षित रूप से सबमिट की जाएगी।" : "Please complete the form below. Your registration details will be submitted securely.");
 
     setText("formSubtitle",
         hi ? "अपनी जानकारी भरें" : "Fill Your Details");

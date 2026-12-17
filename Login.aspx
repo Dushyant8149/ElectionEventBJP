@@ -1,15 +1,17 @@
 <%@ Page Title="Admin Login" Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="ElectionCampaign.Login" %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Login | BJP Nikay Prakoshth, Uttarakhand</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <link href="<%= ResolveUrl("~/Content/login.css?v=1") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/login.css?v=2") %>" rel="stylesheet" />
+    <script src="<%= ResolveUrl("~/Scripts/theme-toggle.js?v=1") %>"></script>
+    <link href="<%= ResolveUrl("~/Content/theme.css?v=1") %>" rel="stylesheet" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -21,7 +23,7 @@
                         <img src="<%= ResolveUrl("~/Images/lotus-emblem-tricolor.png") %>" alt="BJP lotus emblem" />
                     </div>
 
-                    <p class="party-name">BJP – Bharatiya Janata Party</p>
+                    <p class="party-name">BJP &ndash; Bharatiya Janata Party</p>
                     <p class="party-unit">Nikay Prakoshth, Uttarakhand</p>
 
                     <div class="brand-divider" aria-hidden="true"></div>
@@ -51,6 +53,14 @@
 
             <!-- RIGHT LOGIN CARD PANEL -->
             <section class="login-form-panel" aria-label="Admin login">
+                <div class="login-language-bar">
+                    <label class="sr-only" for="loginLanguage">Language</label>
+                    <select id="loginLanguage" class="language-select" aria-label="Language">
+                        <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
                 <img src="<%= ResolveUrl("~/Images/uttarakhand-temple-skyline.png") %>"
                      alt=""
                      class="login-skyline-bg"
@@ -100,7 +110,7 @@
 
                     <asp:Button ID="btnLogin"
                         runat="server"
-                        Text="Login  &#8594;"
+                        Text="Login &#8594;"
                         CssClass="login-button"
                         OnClick="btnLogin_Click" />
 
@@ -148,5 +158,6 @@
             }
         }
     </script>
+    <script src="<%= ResolveUrl("~/Scripts/language-toggle.js?v=11") %>"></script>
 </body>
 </html>

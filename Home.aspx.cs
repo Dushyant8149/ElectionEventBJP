@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Linq;
 
@@ -10,7 +10,24 @@ namespace ElectionCampaign
         {
             if (!IsPostBack)
             {
+                LoadHomeMedia();
                 LoadLatestEvents();
+            }
+        }
+
+        private void LoadHomeMedia()
+        {
+            try
+            {
+                rptHeroBanners.DataSource = Services.HomeMediaService.GetHeroSlides(Server);
+                rptHeroBanners.DataBind();
+
+                rptSidePosters.DataSource = Services.HomeMediaService.GetSidePosters(Server);
+                rptSidePosters.DataBind();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Home Page Media Error: " + ex);
             }
         }
 
@@ -28,6 +45,7 @@ namespace ElectionCampaign
                 }
 
                 DataTable source = ds.Tables[0];
+                Admin.EventStatusHelper.SyncExpiredEvents(source);
 
                 if (!source.Columns.Contains("EventID") ||
                     !source.Columns.Contains("EventName") ||
@@ -45,11 +63,11 @@ namespace ElectionCampaign
                 var rows = source.AsEnumerable()
                     .Where(row =>
                         row["EventDate"] != DBNull.Value &&
+                        !Admin.EventStatusHelper.IsEventCompleted(row) &&
                         Convert.ToDateTime(row["EventDate"]).Date >= DateTime.Today &&
-                        string.Equals(Convert.ToString(row["Status"]).Trim(), "Active",
+                        string.Equals(Admin.EventStatusHelper.GetEffectiveStatus(row), "Active",
                             StringComparison.OrdinalIgnoreCase))
-                    .OrderBy(row => Convert.ToDateTime(row["EventDate"]))
-                    .Take(3);
+                    .OrderBy(row => Convert.ToDateTime(row["EventDate"]));
 
                 foreach (DataRow row in rows)
                 {
